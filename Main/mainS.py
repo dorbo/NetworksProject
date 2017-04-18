@@ -1,4 +1,4 @@
-import CreatingProbabilityGraph
+import Main.CreatingProbabilityGraph
 import Features.eigenValues
 import Features.nilpotentDeg
 import Features.motifsN
@@ -12,7 +12,7 @@ def mainS():
 	print 'how many snapshots?\n'
 	numOfSnapshots = raw_input()
 
-	dictSnapshots = CreatingProbabilityGraph.snapshots(file, numOfSnapshots)
+	dictSnapshots = Main.CreatingProbabilityGraph.snapshots(file, numOfSnapshots)
 
 	print 'features:\n'
 	print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'

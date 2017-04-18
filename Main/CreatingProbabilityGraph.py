@@ -1,10 +1,10 @@
 import random
 import numpy as np
-import initGraphS
+import Main.initGraphS
 
 
 def snapshots(file, numOfSnaps):
-    graph = initGraphS.init_Prob_graph(False, file, True, False)
+    graph = Main.initGraphS.init_Prob_graph(False, file, True, False)
     Ts = range(0, 10, 10/numOfSnaps)
     dict = {}
     for T in Ts:
