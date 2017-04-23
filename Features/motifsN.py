@@ -1,4 +1,5 @@
-import ReadFeatureFileS
+"""
+import ReadFeatureFileS.py
 from Queue import *
 
 def NumDirectedMotifs(file, n=None):
@@ -67,6 +68,8 @@ def NumGeneralMotifs(file, n=None):
     numOfDM=numOfDM/n
 
     return numOfDM
+"""
+
 
 def motifN(graph, n = None):
     return 1
