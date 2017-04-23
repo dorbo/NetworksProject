@@ -13,9 +13,9 @@ def mainS():
 
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
-	print 'features:\n'
+	print 'features:'
 	print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
-	print 'which feature would you like to check? \n (choose a number)'
+	print 'which feature would you like to check?\n(choose a number)'
 	featureNum = float(raw_input())
 
 	while featureNum != -1:
