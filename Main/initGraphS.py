@@ -111,7 +111,7 @@ def init_Prob_graph(draw, file_name, directed, Connected = False):
     with open(file_name) as f:
         for line in f:
             (v1, v2, weight) = line.split()
-            G.add_edge(v1, v2, {'weight': weight, 'p_i': float(random.uniform(0, 1))})
+            G.add_edge(v1, v2, {'weight': float(weight), 'p_i': random.uniform(0, 1)})
 
     if draw:
         draw_graph(G, directed)
