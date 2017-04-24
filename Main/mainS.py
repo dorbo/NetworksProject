@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 
 
 def mainS():
-	print 'choose graph: \n'
-	graph_name = raw_input()
+	print 'choose graph:'
+	graph_name = raw_input() #the location of the input file
 
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
