@@ -2,12 +2,12 @@ import networkx as nx
 import numpy as np
 
 
-def nilpotentDeg(G):
-    A = nx.adjacency_matrix(G)
-    n, k = A.shape
-    B = A.todense()
+def nilpotentDeg(graph):
+    a = nx.to_numpy_matrix(graph)
+    n, k = a.shape
+    a_i = a
     for i in range(n + 1):
-        if not (np.all(B != 0)):
+        if np.all(a_i == 0):
             return i + 1
-        B = np.dot(B, A)
+        a_i = np.dot(a_i, a)
     return -1

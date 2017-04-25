@@ -1,13 +1,14 @@
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
+import networkx as nx
+import numpy as np
 
-fig = plt.figure()
-ax1 = fig.add_subplot(1, 1, 1)
-
-Xs = range(0, 5)
-Ys = range(4, 9)
-ax1.clear()
-ax1.plot(Xs, Ys)
-
-ani = animation.FuncAnimation(fig, animate, interval = 1000)
-plt.show()
+g = nx.Graph()
+g.add_edges_from([(1, 2), (1, 3)])
+a = nx.to_numpy_matrix(g)
+x, y = a.shape
+print np.dot(a, a)
+b = np.zeros((3, 3))
+print b
+print np.all(b == 0)
+print np.all(a == 0)
