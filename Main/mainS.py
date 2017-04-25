@@ -13,7 +13,7 @@ def mainS():
 
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
-	print 'features:'
+	print 'Features:'
 	print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
 	print 'which feature would you like to check?\n(choose a number)'
 	featureNum = float(raw_input())
@@ -24,8 +24,10 @@ def mainS():
 		Ts = sorted(dictSnapshots.keys())
 		res = []
 		if featureNum == 1:
+			print 'insert size of motif'
+			n = input()
 			for T in Ts:
-				res.append(motifsN. motifN(dictSnapshots[T]))
+				res.append(motifsN. motif_n(dictSnapshots[T], n))
 		elif featureNum == 2:
 			for T in Ts:
 				res.append(eigenValues.maxEiegenValues(dictSnapshots[T]))
@@ -40,7 +42,7 @@ def mainS():
 		ax1.plot(Ts, res)
 		plt.show()
 
-		print 'features:\n'
+		print 'Features:'
 		print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
 		print 'which feature would you like to check? \n (choose a number)'
 		featureNum = float(raw_input())
