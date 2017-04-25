@@ -6,7 +6,7 @@ def nilpotentDeg(graph):
     a = nx.to_numpy_matrix(graph)
     n, k = a.shape
     a_i = a
-    for i in range(n + 1):
+    for i in range(n):
         if np.all(a_i == 0):
             return i + 1
         a_i = np.dot(a_i, a)
