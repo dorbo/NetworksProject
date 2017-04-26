@@ -5,7 +5,7 @@ import initGraphS
 
 def snapshots(file_name):
     graph = initGraphS.init_Prob_graph(False, file_name, True, False)
-    Ts = np.arange(0, 10, 0.05)
+    Ts = np.arange(0, 3, 0.01)
     dict = {}
     for T in Ts:
         g = singleSnapshot(graph, T)
