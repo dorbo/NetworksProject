@@ -6,6 +6,7 @@ from Features import nilpotentDeg
 from Features import motifsN
 import matplotlib.pyplot as plt
 
+# test changes
 
 def mainS():
 	print 'choose graph:'
