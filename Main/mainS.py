@@ -15,6 +15,8 @@ def mainS():
 
 	print 'Features:'
 	print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
+	# print 'for Laplacian matrix:'
+	# print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
 	print 'which feature would you like to check?\n(choose a number)'
 	featureNum = float(raw_input())
 
@@ -30,13 +32,24 @@ def mainS():
 				res.append(motifsN. motif_n(dictSnapshots[T], n))
 		elif featureNum == 2:
 			for T in Ts:
-				res.append(eigenValues.maxEiegenValues(dictSnapshots[T]))
+				res.append(eigenValues.maxEigenValues(dictSnapshots[T]))
 		elif featureNum == 3:
 			for T in Ts:
-				res.append(eigenValues.minEiegenValues(dictSnapshots[T]))
+				res.append(eigenValues.minEigenValues(dictSnapshots[T]))
 		elif featureNum == 4:
 			for T in Ts:
 				res.append(nilpotentDeg.nilpotentDeg(dictSnapshots[T]))
+		"""
+		elif featureNum == 5:
+			for T in Ts:
+				res.append(eigenValues.laplacian_max_eigenValues(dictSnapshots[T]))
+		elif featureNum == 6:
+			for T in Ts:
+				res.append(eigenValues.laplacian_min_eigenvalues(dictSnapshots[T]))
+		elif featureNum == 7:
+			for T in Ts:
+				res.append(nilpotentDeg.laplacian_nilpotent_deg(dictSnapshots[T]))
+		"""
 
 		ax1.clear()
 		ax1.plot(Ts, res)
@@ -44,6 +57,8 @@ def mainS():
 
 		print 'Features:'
 		print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
+		# print 'for Laplacian matrix:'
+		# print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
 		print 'which feature would you like to check? \n (choose a number)'
 		featureNum = float(raw_input())
 

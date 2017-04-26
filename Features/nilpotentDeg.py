@@ -11,3 +11,17 @@ def nilpotentDeg(graph):
             return i + 1
         a_i = np.dot(a_i, a)
     return -1
+
+"""
+#Laplacian Nilpotent Deg
+def laplacian_nilpotent_deg(graph):
+    a = nx.laplacian_matrix(graph)
+    a = a.todense()
+    n, k = a.shape
+    a_i = a
+    for i in range(n):
+        if np.all(a_i == 0):
+            return i + 1
+        a_i = np.dot(a_i, a)
+    return -1
+"""
