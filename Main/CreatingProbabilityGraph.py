@@ -4,11 +4,20 @@ import initGraphS
 
 
 def snapshots(file_name):
+    """
+    dictionary of dictionary
+    for each graph the function returns a dictionary of Ts,
+    each T is actually a dictionary of graphs with the same T
+    note the graphs will still be different. The porpuse is avarage.
+    """
     graph = initGraphS.init_Prob_graph(False, file_name, True, False)
     Ts = np.arange(0, 3, 0.01)
     dict = {}
     for T in Ts:
-        g = singleSnapshot(graph, T)
+        subTdict={}
+        for sample in range(20):
+           subTdict[sample]=singleSnapshot(graph, T)
+        g = subTdict
         dict[T] = g
     return dict
 
