@@ -30,3 +30,16 @@ def singleSnapshot(graph, T):
             if x <= 0:
                 snap.remove_edge(edge[0], edge[1])
     return snap
+
+
+
+"""
+    def snapshots(file_name):
+    graph = initGraphS.init_Prob_graph(False, file_name, True, False)
+    Ts = np.arange(0, 3, 0.01)
+    dict = {}
+    for T in Ts:
+        g = singleSnapshot(graph, T)
+        dict[T] = g
+    return dict
+"""
