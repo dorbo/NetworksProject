@@ -4,6 +4,8 @@ sys.path.append('../')
 from Features import eigenValues
 from Features import nilpotentDeg
 from Features import motifsN
+from Features import AvaregeDegree
+from Features import connectedComponents
 import matplotlib.pyplot as plt
 
 
@@ -15,9 +17,11 @@ def mainS():
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
 	print 'Features:'
-	print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
-	# print 'for Laplacian matrix:'
-	# print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
+	print '1. motifs\n2. eigenValueMax\n3. eigenValueMin\n4. nilpotentDeg\n'
+	print 'for Laplacian matrix:'
+	print '5. eigenValueMax\n6. eigenValueMin\n7. nilpotentDeg\n'
+	print '8. average degree\n9. num of cc\n10.avg of nodes num in cc\n 11.avg shortest path in cc'
+	print '-1.exit'
 	print 'which feature would you like to check?\n(choose a number)'
 	featureNum = float(raw_input())
 
@@ -40,7 +44,6 @@ def mainS():
 		elif featureNum == 4:
 			for T in Ts:
 				res.append(nilpotentDeg.nilpotentDeg(dictSnapshots[T]))
-		"""
 		elif featureNum == 5:
 			for T in Ts:
 				res.append(eigenValues.laplacian_max_eigenValues(dictSnapshots[T]))
@@ -50,17 +53,31 @@ def mainS():
 		elif featureNum == 7:
 			for T in Ts:
 				res.append(nilpotentDeg.laplacian_nilpotent_deg(dictSnapshots[T]))
-		"""
+		elif featureNum == 8:
+			for T in Ts:
+				res.append(AvaregeDegree.average_degree(dictSnapshots[T]))
+		elif featureNum == 9:
+			for T in Ts:
+				res.append(connectedComponents.numOfConnectedComponents(dictSnapshots[T]))
+		elif featureNum == 10:
+			for T in Ts:
+				res.append(connectedComponents.avg_of_nodesnum_in_cc(dictSnapshots[T]))
+		elif featureNum == 11:
+			for T in Ts:
+				res.append(connectedComponents.avg_shortest_path_in_cc(dictSnapshots[T]))
 
 		ax1.clear()
 		ax1.plot(Ts, res)
 		plt.show()
 
 		print 'Features:'
-		print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg\n-1.exit'
-		# print 'for Laplacian matrix:'
-		# print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
+		print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg'
+		print 'for Laplacian matrix:'
+		print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
+		print '\n-1.exit'
+		print '8. average degree\n9. num of cc\n10.avg of nodes num in cc\n 11.avg shortest path in cc'
 		print 'which feature would you like to check? \n (choose a number)'
+
 		featureNum = float(raw_input())
 
 mainS()

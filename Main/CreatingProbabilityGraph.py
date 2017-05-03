@@ -14,10 +14,7 @@ def snapshots(file_name):
     Ts = np.arange(0, 3, 0.01)
     dict = {}
     for T in Ts:
-        subTdict={}
-        for sample in range(20):
-           subTdict[sample]=singleSnapshot(graph, T)
-        g = subTdict
+        g = singleSnapshot(graph, T)
         dict[T] = g
     return dict
 

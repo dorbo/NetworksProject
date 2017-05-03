@@ -3,9 +3,9 @@ import matplotlib.animation as animation
 import networkx as nx
 import numpy as np
 
-g = nx.Graph()
+g = nx.DiGraph()
 g.add_edges_from([(1, 2), (1, 3)])
-a = nx.to_numpy_matrix(g)
-l = nx.laplacian_matrix(g)
-print l
-print l.todense()
+print nx.to_numpy_matrix(g)
+print nx.average_degree_connectivity(g)
+print nx.average_degree_connectivity(g, 'out', 'in')
+print nx.average_degree_connectivity(g, 'in', 'out')
