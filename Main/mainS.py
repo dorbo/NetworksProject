@@ -9,10 +9,24 @@ from Features import connectedComponents
 import matplotlib.pyplot as plt
 
 
-
 def mainS():
-	print 'choose graph:'
-	graph_name = raw_input() #the location of the input file
+	print 'choose graph: 0.insert new 1.sp2004 2.sp2006' #the location of the input file
+	choose = float(raw_input())
+	if choose != 0:
+		print 'who are you? d/y'
+		per = raw_input()
+		if choose == 1:
+			if per == 'd':
+				graph_name = 'C:\Users\dorbo\Desktop\signaling_pathways_2004.txt'
+			else:
+				graph_name = 'C:\Users\Yaala\Desktop\Sadna\master\network-analysis-master\Sadna\graphs'
+		elif choose == 2:
+			if per == 'd':
+				graph_name = 'C:\Users\dorbo\Desktop\signaling_pathways_2006.txt'
+			else:
+				graph_name = ''
+	else:
+		graph_name = raw_input()
 
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
@@ -20,7 +34,8 @@ def mainS():
 	print '1. motifs\n2. eigenValueMax\n3. eigenValueMin\n4. nilpotentDeg\n'
 	print 'for Laplacian matrix:'
 	print '5. eigenValueMax\n6. eigenValueMin\n7. nilpotentDeg\n'
-	print '8. average degree\n9. num of cc\n10.avg of nodes num in cc\n 11.avg shortest path in cc'
+	print '8. average degree\n9. num of cc\n10. max size cc\n11.avg of nodes num in cc\n12.avg shortest path in cc'
+	print '13. diameter\n14. avg clustering\n15. transitivity'
 	print '-1.exit'
 	print 'which feature would you like to check?\n(choose a number)'
 	featureNum = float(raw_input())
@@ -61,23 +76,41 @@ def mainS():
 				res.append(connectedComponents.numOfConnectedComponents(dictSnapshots[T]))
 		elif featureNum == 10:
 			for T in Ts:
-				res.append(connectedComponents.avg_of_nodesnum_in_cc(dictSnapshots[T]))
+				res.append(connectedComponents.max_size_cc(dictSnapshots[T]))
 		elif featureNum == 11:
 			for T in Ts:
+				res.append(connectedComponents.avg_of_nodesnum_in_cc(dictSnapshots[T]))
+		elif featureNum == 12:
+			for T in Ts:
 				res.append(connectedComponents.avg_shortest_path_in_cc(dictSnapshots[T]))
+		elif featureNum == 13:
+			for T in Ts:
+				res.append(connectedComponents.diameter(dictSnapshots[T]))
+		elif featureNum == 14:
+			for T in Ts:
+				res.append(connectedComponents.avg_clustering(dictSnapshots[T]))
+		elif featureNum == 15:
+			for T in Ts:
+				res.append(connectedComponents.transitivity(dictSnapshots[T]))
+
 
 		ax1.clear()
 		ax1.plot(Ts, res)
 		plt.show()
 
-		print 'Features:'
-		print '1. motifs\n2.eigenValueMax\n3.eigenValueMin\n4.nilpotentDeg'
-		print 'for Laplacian matrix:'
-		print '5.eigenValueMax\n6.eigenValueMin\n7.nilpotentDeg'
-		print '\n-1.exit'
-		print '8. average degree\n9. num of cc\n10.avg of nodes num in cc\n 11.avg shortest path in cc'
-		print 'which feature would you like to check? \n (choose a number)'
+		f = open('data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
+		print 'Features:'
+		print '1. motifs\n2. eigenValueMax\n3. eigenValueMin\n4. nilpotentDeg\n'
+		print 'for Laplacian matrix:'
+		print '5. eigenValueMax\n6. eigenValueMin\n7. nilpotentDeg\n'
+		print '8. average degree\n9. num of cc\n10. max size cc\n11.avg of nodes num in cc\n12.avg shortest path in cc'
+		print '13. diameter\n14.avg clustering\n15. transitivity'
+		print '-1.exit'
+		print 'which feature would you like to check?\n(choose a number)'
 		featureNum = float(raw_input())
+
 
 mainS()
