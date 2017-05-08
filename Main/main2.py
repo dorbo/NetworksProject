@@ -37,7 +37,7 @@ def plotF():
 	res = []
 
 	for T in Ts:
-		res.append(connectedComponents.avg_shortest_path_in_cc(dictSnapshots[T]))
+		res.append(connectedComponents.avg_clustering(dictSnapshots[T]))
 	ax1.clear()
 	ax1.plot(Ts, res)
 	plt.show()
