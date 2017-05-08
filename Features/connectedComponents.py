@@ -19,17 +19,17 @@ def max_size_cc(graph):
 def avg_of_nodesnum_in_cc(graph):
 	cc = nx.strongly_connected_component_subgraphs(graph)
 
-	sum = 0
+	sum_n = 0
 	num_of_nodes = 0
 	for g in cc:
 		num = nx.number_of_nodes(g)
-		sum = sum + num*num
+		sum_n = sum_n + num * num
 		num_of_nodes = num_of_nodes + num
 
 	if num_of_nodes == 0:
 		return -1
 	else:
-		return sum/num_of_nodes
+		return sum_n/num_of_nodes
 
 
 def avg_shortest_path_in_cc(graph):
