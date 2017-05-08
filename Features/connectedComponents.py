@@ -16,7 +16,7 @@ def max_size_cc(graph):
 	return max(arr)
 
 
-def avg_of_nodesnum_in_cc(graph):
+def avg_nodes_in_cc(graph):
 	cc = nx.strongly_connected_component_subgraphs(graph)
 
 	sum_n = 0

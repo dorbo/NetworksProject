@@ -9,7 +9,7 @@ from Features import connectedComponents
 # import matplotlib.pyplot as plt
 
 
-def mainS():
+def mainS(plt=False, data=False):
 	print 'choose graph: 0.insert new 1.sp2004 2.sp2006' #the location of the input file
 	choose = float(raw_input())
 	if choose != 0:
@@ -30,113 +30,126 @@ def mainS():
 
 	dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
-	"""
-	fig = plt.figure()
-	ax1 = fig.add_subplot(1, 1, 1)
-	"""
+	if plt:
+		fig = plt.figure()
+		ax1 = fig.add_subplot(1, 1, 1)
 
 	Ts = sorted(dictSnapshots.keys())
 	res = []
 
 	for T in Ts:
 		res.append(motifsN. motif_n(dictSnapshots[T], 3))
-	f = open('motifs3_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('motifs3_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(eigenValues.maxEigenValues(dictSnapshots[T]))
-	f = open('eig_val_max_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('eig_val_max_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(eigenValues.minEigenValues(dictSnapshots[T]))
-	f = open('eig_val_mix_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('eig_val_mix_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	"""
 	for T in Ts:
 		res.append(nilpotentDeg.nilpotentDeg(dictSnapshots[T]))
-	f = open('nilp_deg_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('nilp_deg_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 	"""
 
 	for T in Ts:
 		res.append(eigenValues.laplacian_max_eigenValues(dictSnapshots[T]))
-	f = open('lap_eig_val_max_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+		if data:
+			f = open('lap_eig_val_max_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(eigenValues.laplacian_min_eigenvalues(dictSnapshots[T]))
-	f = open('lap_eig_val_min_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('lap_eig_val_min_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	"""
 	for T in Ts:
 		res.append(nilpotentDeg.laplacian_nilpotent_deg(dictSnapshots[T]))
-	f = open('lap_nilp_deg_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('lap_nilp_deg_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 	"""
 
 	for T in Ts:
 		res.append(AvaregeDegree.average_degree(dictSnapshots[T]))
-	f = open('avg_deg_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('avg_deg_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.numOfConnectedComponents(dictSnapshots[T]))
-	f = open('cc_num_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('cc_num_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.max_size_cc(dictSnapshots[T]))
-	f = open('cc_max_size_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('cc_max_size_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
-		res.append(connectedComponents.avg_of_nodesnum_in_cc(dictSnapshots[T]))
-	f = open('cc_avg_nodes_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+		res.append(connectedComponents.avg_nodes_in_cc(dictSnapshots[T]))
+	if data:
+		f = open('cc_avg_nodes_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.avg_shortest_path_in_cc(dictSnapshots[T]))
-	f = open('cc_avg_shortest_path_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('cc_avg_shortest_path_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.diameter(dictSnapshots[T]))
-	f = open('diameter_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('diameter_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.avg_clustering(dictSnapshots[T]))
-	f = open('avg_clustering_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('avg_clustering_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
 	for T in Ts:
 		res.append(connectedComponents.transitivity(dictSnapshots[T]))
-	f = open('transitivity_data.txt', 'w')
-	f.write(str(res))
-	f.close()
+	if data:
+		f = open('transitivity_data.txt', 'w')
+		f.write(str(res))
+		f.close()
 
-	"""
-	ax1.clear()
-	ax1.plot(Ts, res)
-	plt.show()
-	"""
+	if plt:
+		ax1.clear()
+		ax1.plot(Ts, res)
+		plt.show()
 
 
-mainS()
+mainS(True,False)
