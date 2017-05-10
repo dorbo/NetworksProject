@@ -37,7 +37,7 @@ def plotF():
 	res = []
 
 	for T in Ts:
-		res.append(connectedComponents.avg_clustering(dictSnapshots[T]))
+		res.append(connectedComponents.numOfConnectedComponents(dictSnapshots[T]))
 	ax1.clear()
 	ax1.plot(Ts, res)
 	plt.show()

@@ -6,7 +6,7 @@ from Features import nilpotentDeg
 from Features import motifsN
 from Features import AvaregeDegree
 from Features import connectedComponents
-# import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 
 
 def mainS(plt=False, data=False):
