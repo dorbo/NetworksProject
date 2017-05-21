@@ -13,18 +13,10 @@ def plotF():
 	print 'choose graph: 0.insert new 1.sp2004 2.sp2006' #the location of the input file
 	choose = float(raw_input())
 	if choose != 0:
-		print 'who are you? d/y'
-		per = raw_input()
 		if choose == 1:
-			if per == 'd':
-				graph_name = 'C:\Users\dorbo\Desktop\signaling_pathways_2004.txt'
-			else:
-				graph_name = 'C:\Users\Yaala\Desktop\Sadna\master\network-analysis-master\Sadna\graphs'
+			graph_name = '..\data\graphs\signaling_pathways_2004.txt'
 		elif choose == 2:
-			if per == 'd':
-				graph_name = 'C:\Users\dorbo\Desktop\signaling_pathways_2006.txt'
-			else:
-				graph_name = ''
+			graph_name = '..\data\graphs\signaling_pathways_2006.txt'
 	else:
 		graph_name = raw_input()
 

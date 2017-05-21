@@ -1,12 +1,12 @@
 % sp2004
-% read data from files
-avgDeg = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\avg_deg_data.txt','%f');
-avgClustering = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\avg_clustering_data.txt','%f');
-ccAvgNodes = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\cc_avg_nodes_data.txt','%f');
-ccAvgShortestPath = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\cc_avg_shortest_path_data.txt','%f');
-ccMaxSize = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\cc_max_size_data.txt','%f');
-ccNum = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\cc_num_data.txt','%f');
-lapMaxEigVal = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2004\lap_eig_val_max_data.txt','%f');
+%read data from files
+avgDeg = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\avg_deg_data.txt','%f');
+avgClustering = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\avg_clustering_data.txt','%f');
+ccAvgNodes = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\cc_avg_nodes_data.txt','%f');
+ccAvgShortestPath = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\cc_avg_shortest_path_data.txt','%f');
+ccMaxSize = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\cc_max_size_data.txt','%f');
+ccNum = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\cc_num_data.txt','%f');
+lapMaxEigVal = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2004\lap_eig_val_max_data.txt','%f');
 
 
 %for each snapshot, canculate c vector
@@ -51,14 +51,15 @@ plot(TwoD(1,:), TwoD(2,:), '*');
 hold on;
 
 % sp2006
-% read data from files
-avgDeg = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\avg_deg_data.txt','%f');
-avgClustering = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\avg_clustering_data.txt','%f');
-ccAvgNodes = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\cc_avg_nodes_data.txt','%f');
-ccAvgShortestPath = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\cc_avg_shortest_path_data.txt','%f');
-ccMaxSize = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\cc_max_size_data.txt','%f');
-ccNum = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\cc_num_data.txt','%f');
-lapMaxEigVal = textread('C:\Users\Yaala\Desktop\Sadna\NetworkProject\python\data\sp2006\lap_eig_val_max_data.txt','%f');
+
+%read data from files
+avgDeg = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\avg_deg_data.txt','%f');
+avgClustering = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\avg_clustering_data.txt','%f');
+ccAvgNodes = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\cc_avg_nodes_data.txt','%f');
+ccAvgShortestPath = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\cc_avg_shortest_path_data.txt','%f');
+ccMaxSize = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\cc_max_size_data.txt','%f');
+ccNum = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\cc_num_data.txt','%f');
+lapMaxEigVal = textread('C:\Users\dorbo\Desktop\בר אילן\שנה ג\סדנא לפרויקטים\קוד\NetworkProject\python\data\sp2006\lap_eig_val_max_data.txt','%f');
 
 
 %for each snapshot, canculate c vector
