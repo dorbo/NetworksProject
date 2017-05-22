@@ -19,15 +19,6 @@ cc_max_size_data_2006 = textread('data\sp2006\cc_max_size_data.txt','%f');
 cc_num_data_2006 = textread('data\sp2006\cc_num_data.txt','%f');
 lap_eig_val_max_2006 = textread('data\sp2006\lap_eig_val_max_data.txt','%f');
 
-% a1=dir('data/*2004.txt');
-% for i=1:numel(a1)
-%     load(a1(i).name)
-% end
-% a1=dir('data/*2006.txt');
-% for i=1:numel(a1)
-%     load(a1(i).name)
-% end
-
 % data in matrixs x4 - sp2004, x6 - sp2006
 % each column in x is different feature data 
 x4 = [avg_deg_data_2004'; cc_avg_shortest_path_data_2004'; cc_num_data_2004'; cc_max_size_data_2004'; avg_clustering_data_2004'; cc_avg_nodes_data_2004'; lap_eig_val_max_2004'];
@@ -35,8 +26,8 @@ x6 = [avg_deg_data_2006'; cc_avg_shortest_path_data_2006'; cc_num_data_2006'; cc
 
 % plot feature j as a function of feature j in loglog scale
 figure('Name','Features')
-for i = 1:7
-    for j = 1:7
+for i = 1:min(size(x4))
+    for j = 1:min(size(x4))
         subplot(7,7,(i-1)*7+j)
         loglog(x4(i,:), x4(j,:), '*')
         hold on
@@ -56,23 +47,10 @@ end
 
 for i = 1:7
     for j = 1:7
-        Good4 = find(x4(i,:) > 0 & x4(j,:) > 0);
         z4(i,j,:) = log10(x4(j,:)) - beta4(i,j,1) * log10(x4(i,:));
-        
-        Good6 = find(x6(i,:) > 0 & x6(j,:) > 0);
         z6(i,j,:) = log10(x6(j,:)) - beta6(i,j,1) * log10(x6(i,:));
     end
 end
-
-% figure('Name','consts')
-% for i = 1:7
-%     for j = 1:7
-%         subplot(7,7,(i-1)*7+j)
-%         plot(z4(i,:),z4(j,:),'*')
-%         hold on
-%         plot(z6(i,:),z6(j,:),'r*')
-%     end
-% end
 
 Good4 = ones(size(z4(1,1,:)));
 Good6 = ones(size(z6(1,1,:)));
@@ -87,19 +65,12 @@ end
 Good4 = reshape(Good4,[1 numel(Good4)]);
 Good6 = reshape(Good6,[1 numel(Good6)]);
 
-% for i = 1:7
-%     for j = 1:7
-%         p4((i-1)*7+j,:) = z4(i,j,find(Good4));
-%         p6((i-1)*7+j,:) = z6(i,j,find(Good6));
-%     end
-% end
-
 % index - the pairs of features we use in pca
 index = [ 1 7; 2 7; 3 7; 4 7; 5 7; 6 7];
 for k = 1:max(size(index))
     i = index(k,1);
     j = index(k,2);
-    
+
     % p - 2d matrix of consts from relevant z info (acording to index)
     p4(k,:) = z4(i,j,find(Good4));
     p6(k,:) = z6(i,j,find(Good6));
