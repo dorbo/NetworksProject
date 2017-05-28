@@ -2,6 +2,7 @@ import networkx as nx
 
 from networkx.algorithms.shortest_paths import weighted as weight
 
+
 def FlowSum(graph):
     sum=0
     flow_list=flow_mesure(graph, 0)
@@ -9,18 +10,16 @@ def FlowSum(graph):
         sum=sum+flow_list[v]
     return sum
 
+
 def FlowAverage(graph):
     sum=FlowSum(graph)
     n=len(flow_list)
     return sum/n
 
 
-
 #from master:
-def flow_mesure( gnx,threshold):
-
-
-    flow_map = calculate_flow_index(gnx,threshold)
+def flow_mesure(gnx, threshold):
+    flow_map = calculate_flow_index(gnx, threshold)
 
     #for n in flow_map:
     #    f.writelines(str(n)+','+str(flow_map[n]) + '\n')

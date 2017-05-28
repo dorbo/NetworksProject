@@ -3,7 +3,7 @@ import sys
 
 sys.path.append('../')
 from Features import motifsN
-
+from Features import density
 import matplotlib.pyplot as plt
 
 
@@ -37,9 +37,10 @@ def plotF():
     ax1.plot(Ts, res)
     plt.show()
 
+
 def allgraphs():
-    graph_name1='..\data\graphs\signaling_pathways_2004.txt'
-    graph_name2='..\data\graphs\signaling_pathways_2006.txt'
+    graph_name1 = '..\data\graphs\signaling_pathways_2004.txt'
+    graph_name2 = '..\data\graphs\signaling_pathways_2006.txt'
     dictSnapshots1 = CreatingProbabilityGraph.snapshots(graph_name1)
     dictSnapshots2 = CreatingProbabilityGraph.snapshots(graph_name2)
 
@@ -48,19 +49,17 @@ def allgraphs():
     res2 = []
 
     for T in Ts:
-        res1.append(motifsN.motif_n(dictSnapshots1[T],6))
-        res2.append(motifsN.motif_n(dictSnapshots2[T],6))
-
+        res1.append(density.density(dictSnapshots1[T]))
+        res2.append(density.density(dictSnapshots2[T]))
 
     plt.subplot(211)
-    plt.plot(Ts,res1)
+    plt.plot(Ts, res1)
     plt.subplot(212)
     plt.plot(Ts, res2)
     plt.show()
 
-    print 'finish'
 
-plotF()
+allgraphs()
 
 
 """
