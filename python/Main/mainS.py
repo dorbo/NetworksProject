@@ -7,6 +7,9 @@ from Features import motifsN
 from Features import AvaregeDegree
 from Features import connectedComponents
 from Features import density
+from Features import laplacian
+from Features import Flow
+from Features import flow_Sum_Average
 import matplotlib.pyplot as plt
 
 
@@ -207,10 +210,70 @@ def mainS():
 	for T in Ts:
 		res1.append(density.density(dictSnapshots1[T]))
 		res2.append(density.density(dictSnapshots2[T]))
-	f1 = open('..\data\sp2004\transitivity_data_2004.txt', 'w')
+	f1 = open('..\data\sp2004\density_data_2004.txt', 'w')
 	f1.writelines(['%f ' % num for num in res1])
 	f1.close()
-	f2 = open('..\data\sp2006\transitivity_data_2006.txt', 'w')
+	f2 = open('..\data\sp2006\density_data_2006.txt', 'w')
+	f2.writelines(['%f ' % num for num in res2])
+	f2.close()
+
+	res1 = []
+	res2 = []
+	for T in Ts:
+		res1.append(laplacian.algebraic_connectivity(dictSnapshots1[T]))
+		res2.append(laplacian.algebraic_connectivity(dictSnapshots2[T]))
+	f1 = open('..\data\sp2004\algebraic_connectivity_data_2004.txt', 'w')
+	f1.writelines(['%f ' % num for num in res1])
+	f1.close()
+	f2 = open('..\data\sp2006\algebraic_connectivity_data_2006.txt', 'w')
+	f2.writelines(['%f ' % num for num in res2])
+	f2.close()
+
+	res1 = []
+	res2 = []
+	for T in Ts:
+		res1.append(flow_Sum_Average.FlowAverage(dictSnapshots1[T]))
+		res2.append(flow_Sum_Average.FlowAverage(dictSnapshots2[T]))
+	f1 = open('..\data\sp2004\flow_avg_data_2004.txt', 'w')
+	f1.writelines(['%f ' % num for num in res1])
+	f1.close()
+	f2 = open('..\data\sp2006\flow_avg_data_2006.txt', 'w')
+	f2.writelines(['%f ' % num for num in res2])
+	f2.close()
+
+	res1 = []
+	res2 = []
+	for T in Ts:
+		res1.append(flow_Sum_Average.FlowSum(dictSnapshots1[T]))
+		res2.append(flow_Sum_Average.FlowSum(dictSnapshots2[T]))
+	f1 = open('..\data\sp2004\flow_sum_data_2004.txt', 'w')
+	f1.writelines(['%f ' % num for num in res1])
+	f1.close()
+	f2 = open('..\data\sp2006\flow_sum_data_2006.txt', 'w')
+	f2.writelines(['%f ' % num for num in res2])
+	f2.close()
+
+	res1 = []
+	res2 = []
+	for T in Ts:
+		res1.append(Flow.FlowSum(dictSnapshots1[T]))
+		res2.append(flow_Sum_Average.FlowSum(dictSnapshots2[T]))
+	f1 = open('..\data\sp2004\flow_sum_data_2004.txt', 'w')
+	f1.writelines(['%f ' % num for num in res1])
+	f1.close()
+	f2 = open('..\data\sp2006\flow_sum_data_2006.txt', 'w')
+	f2.writelines(['%f ' % num for num in res2])
+	f2.close()
+
+	res1 = []
+	res2 = []
+	for T in Ts:
+		res1.append(flow_Sum_Average.FlowSum(dictSnapshots1[T]))
+		res2.append(flow_Sum_Average.FlowSum(dictSnapshots2[T]))
+	f1 = open('..\data\sp2004\flow_sum_data_2004.txt', 'w')
+	f1.writelines(['%f ' % num for num in res1])
+	f1.close()
+	f2 = open('..\data\sp2006\flow_sum_data_2006.txt', 'w')
 	f2.writelines(['%f ' % num for num in res2])
 	f2.close()
 

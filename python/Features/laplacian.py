@@ -20,7 +20,7 @@ def lapSpec (graphDic):
     plt.show()
 
 
-def algebraic_connectivity (graph):#no strong connected components!!!
+def algebraic_connectivity(graph):#no strong connected components!!!
     #This eigenvalue is greater than 0 if and only if G is a connected graph.
     # This is a corollary to the fact that the number of times 0 appears as an eigenvalue in the Laplacian
     # is the number of connected components in the graph.
@@ -37,7 +37,7 @@ def algebraic_connectivity (graph):#no strong connected components!!!
             weighted = (nx.algebraic_connectivity(udg))*(udg.number_of_edges())
             g_list.append(weighted)
             totalsum=totalsum+g.size()
-    average=sum(g_list)/totalsum
+    average = sum(g_list)/totalsum
     return average
 
 
