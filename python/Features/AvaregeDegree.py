@@ -14,3 +14,9 @@ def average_degree(graph):
 		return -1
 	else:
 		return sum_of_deg/num_of_nodes
+
+def degree_centrality(graph):
+	#maxv=max deg
+	sum=0
+	for v in graph.nodes():
+		sum+=degree(v)-maxv

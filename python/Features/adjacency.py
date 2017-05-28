@@ -2,7 +2,7 @@ import networkx as nx
 import matplotlib as plt
 
 
-def lapSpec (graphDic):
+def adjSpec (graphDic):
     t_list=[]
     eigenval_list=[]
     #for each t all its eigenvalues (eg) in a parallel list
