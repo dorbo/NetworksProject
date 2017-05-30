@@ -15,8 +15,16 @@ def average_degree(graph):
 	else:
 		return sum_of_deg/num_of_nodes
 
+
+
 def degree_centrality(graph):
-	#maxv=max deg
+	maxv=0
 	sum=0
-	for v in graph.nodes():
-		sum+=degree(v)-maxv
+	degdict=graph.degree(None, 'weight')
+	for v in degdict:
+		vdeg=graph.degree(v,'weight')
+		sum+=vdeg
+		if maxv<vdeg:
+		    maxv=vdeg
+	degreecentrality=nx.number_of_nodes(graph)*maxv-sum
+	return degreecentrality

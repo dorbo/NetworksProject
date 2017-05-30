@@ -4,7 +4,7 @@ from networkx.algorithms.shortest_paths import weighted as weight
 
 """
 maximum flow value:  Find the value of maximum single-commodity flow.
-sum over all thw nodes
+sum over all the nodes
 """
 def FlowSum(graph):
     sum=0
@@ -19,10 +19,22 @@ def FlowSum(graph):
     sum=sum/2
     return sum
 
-def FlowAve(graph):
-    sum= FlowSum(graph)
-    sum=sum/(2*nx.number_of_nodes(graph))
-    return sum
+
+def MaxFlow(graph):
+    max=0
+    for v1 in nx.nodes(graph):
+        for v2 in nx.nodes(graph):
+            if(v1!=v2 and nx.has_path(graph,v1,v2)==True and nx.maximum_flow_value(graph,v1,v2) > max ):
+                    max=nx.maximum_flow_value(graph,v1,v2)
+    return max/2 #counts twice
+
+def AverageFlow(graph):
+    sum=0
+    for v1 in nx.nodes(graph):
+        for v2 in nx.nodes(graph):
+            sum+=nx.maximum_flow_value(graph,v1,v2)
+    return sum/(2*nx.number_of_nodes(graph))
+
 
 """
 #from master:
