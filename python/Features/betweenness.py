@@ -1,12 +1,12 @@
 import networkx as nx
 
 def betweenness(graph):
-    max=0
+    max = 0
     dict=nx.betweenness_centrality(graph, None,True)
     for v in dict.values():
         if max<v:
-          max=  v
-    return
+          max = v
+    return max
 
 def betweenness_normalized(graph): #normilized??
     max=0

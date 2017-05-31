@@ -4,23 +4,14 @@ import sys
 sys.path.append('../')
 from Features import motifsN
 from Features import density
+from Features import betweenness
+from Features import Flow
+from Features import smallworld
 import matplotlib.pyplot as plt
 
 
 def plotF():
-    print 'choose graph: 0.insert new 1.sp2004 2.sp2006 3.allgraphs'  # the location of the input file
-    choose = float(raw_input())
-    if choose != 0:
-        if choose == 1:
-            graph_name = '..\data\graphs\signaling_pathways_2004.txt'
-        elif choose == 2:
-            graph_name = '..\data\graphs\signaling_pathways_2006.txt'
-        elif choose==3:
-            allgraphs()
-            return
-    else:
-        graph_name = raw_input()
-
+    graph_name = '..\data\graphs\signaling_pathways_2004.txt'
     dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
     fig = plt.figure()
@@ -30,13 +21,15 @@ def plotF():
     res = []
 
     for T in Ts:
-        res.append(motifsN.motif_n(dictSnapshots[T],3))
+        res.append(smallworld.smallworld(dictSnapshots[T]))
 
 
     ax1.clear()
     ax1.plot(Ts, res)
     plt.show()
 
+
+plotF()
 
 def allgraphs():
     graph_name1 = '..\data\graphs\signaling_pathways_2004.txt'
@@ -59,7 +52,7 @@ def allgraphs():
     plt.show()
 
 
-allgraphs()
+# allgraphs()
 
 
 """
