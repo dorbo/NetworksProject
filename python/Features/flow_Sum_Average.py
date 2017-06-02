@@ -2,7 +2,9 @@ import networkx as nx
 
 from networkx.algorithms.shortest_paths import weighted as weight
 
-
+"""
+file can be delited
+"""
 def FlowSum(graph):
     sum=0
     flow_list=flow_mesure(graph, 0)
