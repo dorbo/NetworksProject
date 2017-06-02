@@ -1,24 +1,21 @@
 import networkx as nx
-import matplotlib as plt
-
+import matplotlib.pyplot as plt
+import numpy as np
 
 def lapSpec (graphDic):
-    t_list=[]
-    eigenval_list=[]
+    t_list=np.array([])
+    eigenval_list=np.array([])
     #for each t all its eigenvalus (eg) in a parallel list
-    for T in graphDic:
-        graph=(graphDic[T]).to_undirected
-        """
-        for ev in nx.laplacian_spectrum(graph):
-            t_list.extend(T)
-            eigenval_list.extend(ev)
-        """
+    for T in graphDic.keys():
+        graph=(graphDic[T]).to_undirected()
+        for ev in np.nditer(nx.laplacian_spectrum(graph)):
+            t_list=np.append(t_list, T)
+            eigenval_list=np.append( eigenval_list , ev)
 
     #draw
-    plt.clear()
-    plt.plot(t_list, eigenval_list)
+    plt.plot(t_list, eigenval_list,'ro')
     plt.show()
-
+    return 1
 
 def algebraic_connectivity(graph):#no strong connected components!!!
     #This eigenvalue is greater than 0 if and only if G is a connected graph.
