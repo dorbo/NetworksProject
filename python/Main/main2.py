@@ -1,13 +1,11 @@
 import CreatingProbabilityGraph
+import matplotlib.pyplot as plt
 import sys
 
 sys.path.append('../')
-from Features import motifsN
-from Features import density
-from Features import betweenness
 from Features import Flow
-from Features import smallworld
-import matplotlib.pyplot as plt
+
+
 
 
 def plotF():
@@ -21,7 +19,7 @@ def plotF():
     res = []
 
     for T in Ts:
-        res.append(smallworld.smallworld(dictSnapshots[T]))
+        res.append(Flow.FlowSum(dictSnapshots[T]))
 
 
     ax1.clear()
@@ -29,7 +27,7 @@ def plotF():
     plt.show()
 
 
-plotF()
+#plotF()
 
 def allgraphs():
     graph_name1 = '..\data\graphs\signaling_pathways_2004.txt'
@@ -42,8 +40,8 @@ def allgraphs():
     res2 = []
 
     for T in Ts:
-        res1.append(Flow.density(dictSnapshots1[T]))
-        res2.append(Flow.density(dictSnapshots2[T]))
+        res1.append(Flow.MaxFlow(dictSnapshots1[T]))
+        res2.append(Flow.MaxFlow(dictSnapshots2[T]))
 
     plt.subplot(211)
     plt.plot(Ts, res1)
@@ -52,7 +50,7 @@ def allgraphs():
     plt.show()
 
 
-# allgraphs()
+allgraphs()
 
 
 """
