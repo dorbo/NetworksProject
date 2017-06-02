@@ -8,31 +8,28 @@ sum over all the nodes
 """
 def FlowSum(graph):
     sum=0
-    flowDict={}
-
-    for source in graph.nodes():
-        for target in graph.nodes():
-            flowDict[source]=flowDict[source]+nx.maximum_flow_value(graph, source, target, 'weight')
-
-    for node in graph.nodes():
-        sum=sum+flowDict[node]
-    sum=sum/2
-    return sum
-
+    flowDict=nx.all_pairs_shortest_path_length(graph)
+    for source in flowDict.keys():
+        for target in (flowDict[source]).keys():
+                sum+=nx.maximum_flow_value(graph,source,target)
+    return sum/2
 
 def MaxFlow(graph):
     max=0
-    for v1 in nx.nodes(graph):
-        for v2 in nx.nodes(graph):
-            if(v1!=v2 and nx.has_path(graph,v1,v2)==True and nx.maximum_flow_value(graph,v1,v2) > max ):
-                    max=nx.maximum_flow_value(graph,v1,v2)
+    flowDict=nx.all_pairs_shortest_path_length(graph)
+    for source in flowDict.keys():
+        for target in (flowDict[source]).keys():
+            flow=nx.maximum_flow_value(graph,source,target)
+            if(flow > max ):
+                    max=flow
     return max/2 #counts twice
 
 def AverageFlow(graph):
     sum=0
-    for v1 in nx.nodes(graph):
-        for v2 in nx.nodes(graph):
-            sum+=nx.maximum_flow_value(graph,v1,v2)
+    flowDict=nx.all_pairs_shortest_path_length(graph)
+    for source in flowDict.keys():
+        for target in (flowDict[source]).keys():
+                sum+=nx.maximum_flow_value(graph,source,target)
     return sum/(2*nx.number_of_nodes(graph))
 
 

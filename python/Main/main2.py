@@ -42,8 +42,8 @@ def allgraphs():
     res2 = []
 
     for T in Ts:
-        res1.append(density.density(dictSnapshots1[T]))
-        res2.append(density.density(dictSnapshots2[T]))
+        res1.append(Flow.density(dictSnapshots1[T]))
+        res2.append(Flow.density(dictSnapshots2[T]))
 
     plt.subplot(211)
     plt.plot(Ts, res1)
