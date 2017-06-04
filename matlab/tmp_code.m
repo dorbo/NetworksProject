@@ -106,19 +106,19 @@ for i = 1:min(size(x4))
 end
 
 % index - the pairs of features we use in pca
-index = [ 1 7; 2 7; 3 7; 4 7; 5 7; 6 7];
-% for k = 1:max(size(index))
-%     i = index(k,1);
-%     j = index(k,2);
+index = [ 8 10; 8 11; 8 12; 8 13; 8 15; 8 16];
+for k = 1:max(size(index))
+    i = index(k,1);
+    j = index(k,2);
 
-k = 1;
-for i = 1:min(size(x4))
-    for j = 1:min(size(x4))
+% k = 1;
+% for i = 1:min(size(x4))
+%     for j = 1:min(size(x4))
     % p - 2d matrix of consts from relevant z info (acording to index)
     p4(k,:) = z4(i,j,find(Good4));
     p6(k,:) = z6(i,j,find(Good6));
-    k = k + 1;
-    end
+%    k = k + 1;
+%    end
 end
 
 % pca on p
@@ -127,6 +127,11 @@ end
  
 % plot in 2d of pca on p
 figure('Name','pca 2d')
-plot(score4(:,1),score4(:,2),'b*')
+% plot(score4(:,1:2)*coeff4(:,1:2),'b*')
+% hold on
+% plot(score6(:,1),score6(:,2),'r*')
+a = p4' * coeff4(:,1:2);
+plot(a(:,1), a(:,2), 'b*')
 hold on
-plot(score6(:,1),score6(:,2),'r*')
+b = p6' * coeff6(:,1:2);
+plot(b(:,1), b(:,2), 'r*')
