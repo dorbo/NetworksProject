@@ -5,7 +5,7 @@ import initGraphS
 
 def snapshots(file_name):
     """
-    dictionary of dictionary
+    dictionary of graphs
     for each graph the function returns a dictionary of Ts,
     each T is actually a dictionary of graphs with the same T
     note the graphs will still be different. The porpuse is avarage.

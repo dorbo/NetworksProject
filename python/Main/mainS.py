@@ -14,6 +14,11 @@ from Features import smallworld
 # from Features import flow_Sum_Average
 # import matplotlib.pyplot as plt
 
+"""
+mainS runs at all graphs and canculates all the features,
+writes the resuls on text files
+"""
+
 
 def mainS():
 	graph_name1 = '..\data\graphs\signaling_pathways_2004.txt'
