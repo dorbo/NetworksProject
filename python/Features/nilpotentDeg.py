@@ -3,9 +3,12 @@ import numpy as np
 
 
 def nilpotentDeg(graph):
+
     a = nx.to_numpy_matrix(graph)
+    #size of matrix
     n, k = a.shape
     a_i = a
+    #computing each product and checking if the matrix is 0
     for i in range(n):
         if np.all(a_i == 0):
             return i + 1

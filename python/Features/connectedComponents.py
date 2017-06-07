@@ -48,11 +48,9 @@ def avg_shortest_path_in_cc(graph):
 
 def diameter(graph):
 	cc = nx.strongly_connected_component_subgraphs(graph)
-	arr = [-1]
-
+	arr = [-1] #default
 	for g in cc:
 		arr.append(nx.diameter(g))
-
 	return max(arr)
 
 
