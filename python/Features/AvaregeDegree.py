@@ -2,6 +2,7 @@ import networkx as nx
 
 
 def average_degree(graph):
+	#the function below returns A dictionary keyed by degree k with the value of average connectivity.
 	dict = nx.average_degree_connectivity(graph)
 	num_of_nodes = 0
 	sum_of_deg = 0
@@ -20,11 +21,13 @@ def average_degree(graph):
 def degree_centrality(graph):
 	maxv=0
 	sum=0
+	#A dictionary with nodes as keys and degree as values or a number if a single node is specified.
 	degdict=graph.degree(None, 'weight')
 	for v in degdict:
 		vdeg=graph.degree(v,'weight')
 		sum+=vdeg
 		if maxv<vdeg:
 		    maxv=vdeg
-	degreecentrality=nx.number_of_nodes(graph)*maxv-sum
+	#from wikipidia:
+	degreecentrality=nx.number_of_nodes(graph)*(maxv-sum)
 	return degreecentrality

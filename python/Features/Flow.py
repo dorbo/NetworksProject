@@ -8,6 +8,7 @@ sum over all the nodes
 """
 def FlowSum(graph):
     sum=0
+    #wanted to count only the vertix that has a path, another option is using the method "has_path"
     flowDict=nx.all_pairs_shortest_path_length(graph)
     for source in flowDict.keys():
         for target in (flowDict[source]).keys():
@@ -16,6 +17,7 @@ def FlowSum(graph):
 
 def MaxFlow(graph):
     max=0
+    #wanted to count only the vertix that has a path, another option is using the method "has_path"
     flowDict=nx.all_pairs_shortest_path_length(graph)
     for source in flowDict.keys():
         for target in (flowDict[source]).keys():
@@ -26,6 +28,7 @@ def MaxFlow(graph):
 
 def AverageFlow(graph):
     sum=0
+    #wanted to count only the vertix that has a path, another option is using the method "has_path"
     flowDict=nx.all_pairs_shortest_path_length(graph)
     for source in flowDict.keys():
         for target in (flowDict[source]).keys():

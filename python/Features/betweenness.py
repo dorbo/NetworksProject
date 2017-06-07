@@ -17,6 +17,7 @@ def betweenness_normalized(graph): #normilized??
     return max
 
 def edge_betweenness(graph):
+    #returns the maximum of edge_betweenness_centrality
     max=0
     dict=nx.edge_betweenness_centrality(graph,True)
     for v in dict.values():
