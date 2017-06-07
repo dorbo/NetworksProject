@@ -17,7 +17,7 @@ def init_graph(draw, file_name, directed, Connected = False):
     else:
         G = nx.Graph()
     with open(file_name) as f:
-        for line in f:
+        for line in file_name:
             (v1, v2, weight) = line.split()
             G.add_edge(v1, v2, {'weight': float(weight)})
     if draw:
@@ -108,8 +108,8 @@ def init_Prob_graph(draw, file_name, directed, Connected = False):
         G = nx.DiGraph()
     else:
         G = nx.Graph()
-    with open(file_name) as f:
-        for line in f:
+    #with open(file_name) as f:
+        for line in file_name:
             (v1, v2, weight) = line.split()
             G.add_edge(v1, v2, {'weight': float(weight), 'p_i': random.uniform(0, 1)})
 

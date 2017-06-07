@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import sys
 
 sys.path.append('../')
-from Features import Flow
+from Features import AvaregeDegree
 
 
 
@@ -32,7 +32,7 @@ def plotF():
 
     #canculating the feature and insert the value to a vector
     for T in Ts:
-        res.append(Flow.FlowSum(dictSnapshots[T]))
+        res.append(AvaregeDegree.average_degree(dictSnapshots[T]))
 
     #draw the results
     ax1.clear()
@@ -40,7 +40,7 @@ def plotF():
     plt.show()
 
 
-#plotF()
+
 
 def allgraphs():
     #all graphs:
@@ -60,7 +60,7 @@ def allgraphs():
 
     #canculating the feature and insert the value to a vector
     for T in Ts:
-        res1.append(Flow.MaxFlow(dictSnapshots1[T]))
+        res1.append(AvaregeDegree.average_degree(dictSnapshots1[T]))
         res2.append(Flow.MaxFlow(dictSnapshots2[T]))
 
     #draw the results
@@ -71,26 +71,26 @@ def allgraphs():
     plt.show()
 
 
-allgraphs()
+def pergraph(graph_name):
+    dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
 
-
-"""
     fig = plt.figure()
     ax1 = fig.add_subplot(1, 1, 1)
+
+    Ts = sorted(dictSnapshots.keys())
+    res = []
+
+    #canculating the feature and insert the value to a vector
+    for T in Ts:
+        res.append(AvaregeDegree.average_degree(dictSnapshots[T]))
+
+    #draw the results
     ax1.clear()
-    ax1.plot(Ts1, res1)
-    plt.figure(1)
-"""
+    ax1.plot(Ts, res)
+    plt.show()
 
 
-"""
-    t_list=[]
-	eg_list=[]
-	for T in Ts:
-		for eg in laplacian.lapSpec(dictSnapshots[T]):
-			t_list.extend(eg)
-			eg_list.extend(T)
 
-	plt.plot(t_list, eg_list)
-	plt.show()
-"""""
+#plotF()
+allgraphs()
+

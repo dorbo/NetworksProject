@@ -1,4 +1,8 @@
 import glob
+import sys
+
+sys.path.append('../')
+from Main import CreatingProbabilityGraph
 
 #sys.path.append('C:\Users\Yaala\Desktop\Sadna\NetworksProject\python\data\graphs\allgraphs')
 
@@ -7,8 +11,8 @@ import glob
 
 def Test():
 
-    print glob.glob("C:/Users/Yaala/Desktop/Sadna/NetworksProject/python/data/graphs/allgraphs/*.txt")
-
+    graph_name= glob.glob("C:/Users/Yaala/Desktop/Sadna/NetworksProject/python/data/graphs/allgraphs/*.dat")
+    dictSnapshots1 = CreatingProbabilityGraph.snapshots(graph_name)
 
 
 
