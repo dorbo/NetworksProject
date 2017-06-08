@@ -379,6 +379,7 @@ def mainallgraphs():
 
 	featureList=[motifsN.motif_n, eigenValues.maxEigenValues]
 
+	print (dictList[1])
 	#1 wes chosen randomly
 	Ts = sorted((dictList[1]).keys())
 
