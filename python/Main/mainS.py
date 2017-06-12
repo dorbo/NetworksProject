@@ -385,21 +385,22 @@ def mainallgraphs():
 
 	for graph in dictList:
 		strbeggin='../data/'
-		str = strbeggin + graph_name[1][74: ( len(graph_name[1])-4 ) ]
+		strendfilename='_data'
+		str = strbeggin + graph_name[1][74: ( len(graph_name[1])-4 ) ]+strendfilename
 		try:
 			os.makedirs(str)
 		except OSError:
 				pass
-		for feature in featureList:
-			res=[]
-			for T in Ts:
+		for T in Ts:
+			for feature in featureList:
+				res = []
 				res.append(feature(dictList[graph][T]))
-			featureStr=feature.__name__
-			strend='/' +featureStr+ '_data.txt'
-			str=str+strend
-			f1 = open(str, 'w')
-			f1.writelines(['%f ' % num for num in res])
-			f1.close()
+				featureStr= feature.__name__
+				strend='/' +featureStr+ '_data.txt'
+				str=str+strend
+				f = open(str, 'w')
+				f.writelines(['%f ' % num for num in res])
+				f.close()
 	print "done"
 	return
 
