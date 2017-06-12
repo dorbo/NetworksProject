@@ -385,7 +385,7 @@ def mainallgraphs():
 
 	for graph in dictList:
 		strbeggin='../data/'
-		str = (strbeggin + graph_name[1][74:79])
+		str = strbeggin + graph_name[1][74: ( len(graph_name[1])-4 ) ]
 		try:
 			os.makedirs(str)
 		except OSError:
