@@ -1,49 +1,50 @@
 clear
+close all
 
 % load data
 % sp2004
-avg_clustering_data_2004 = textread('data\sp2004\avg_clustering_data_2004.txt','%f');
-avg_deg_data_2004 = textread('data\sp2004\avg_deg_data_2004.txt','%f');
-betweenness_data_2004 = textread('data\sp2004\betweenness_data_2004.txt','%f');
-betweenness_normalized_data_2004 = textread('data\sp2004\betweenness_normalized_data_2004.txt','%f');
-cc_avg_nodes_data_2004 = textread('data\sp2004\cc_avg_nodes_data_2004.txt','%f');
-cc_avg_shortest_path_data_2004 = textread('data\sp2004\cc_avg_shortest_path_data_2004.txt','%f');
-cc_max_size_data_2004 = textread('data\sp2004\cc_max_size_data_2004.txt','%f');
-cc_num_data_2004 = textread('data\sp2004\cc_num_data_2004.txt','%f');
-deg_centrality_data_2004 = textread('data\sp2004\deg_centrality_data_2004.txt','%f');
-density_data_2004 = textread('data\sp2004\density_data_2004.txt','%f');
-diameter_data_2004 = textread('data\sp2004\diameter_data_2004.txt','%f');
-edge_betweenness_data_2004 = textread('data\sp2004\edge_betweenness_data_2004.txt','%f');
-eig_val_max_data_2004 = textread('data\sp2004\eig_val_max_data_2004.txt','%f');
-% eig_val_min_data_2004 = textead('data\sp2004\eig_val_min_data_2004.txt','%f');
-lap_eig_val_max_data_2004 = textread('data\sp2004\lap_eig_val_max_data_2004.txt','%f');
-% lap_eig_val_min_data_2004 = textread('data\sp2004\lap_eig_val_min_data_2004.txt','%f');
-motifs3_data_2004 = textread('data\sp2004\motifs3_data_2004.txt','%f');
-smallworld_data_2004 = textread('data\sp2004\smallworld_data_2004.txt','%f');
-transitivity_data_2004 = textread('data\sp2004\transitivity_data_2004.txt','%f');
+avg_clustering_data_2004 = textread('data\sp2004\avg_clustering_data.txt','%f');
+avg_deg_data_2004 = textread('data\sp2004\avg_deg_data.txt','%f');
+betweenness_data_2004 = textread('data\sp2004\betweenness_data.txt','%f');
+betweenness_normalized_data_2004 = textread('data\sp2004\betweenness_normalized_data.txt','%f');
+cc_avg_nodes_data_2004 = textread('data\sp2004\cc_avg_nodes_data.txt','%f');
+cc_avg_shortest_path_data_2004 = textread('data\sp2004\cc_avg_shortest_path_data.txt','%f');
+cc_max_size_data_2004 = textread('data\sp2004\cc_max_size_data.txt','%f');
+cc_num_data_2004 = textread('data\sp2004\cc_num_data.txt','%f');
+deg_centrality_data_2004 = textread('data\sp2004\deg_centrality_data.txt','%f');
+density_data_2004 = textread('data\sp2004\density_data.txt','%f');
+diameter_data_2004 = textread('data\sp2004\diameter_data.txt','%f');
+edge_betweenness_data_2004 = textread('data\sp2004\edge_betweenness_data.txt','%f');
+eig_val_max_data_2004 = textread('data\sp2004\eig_val_max_data.txt','%f');
+% eig_val_min_data_2004 = textead('data\sp2004\eig_val_min_data.txt','%f');
+lap_eig_val_max_data_2004 = textread('data\sp2004\lap_eig_val_max_data.txt','%f');
+% lap_eig_val_min_data_2004 = textread('data\sp2004\lap_eig_val_min_data.txt','%f');
+motifs3_data_2004 = textread('data\sp2004\motifs3_data.txt','%f');
+smallworld_data_2004 = textread('data\sp2004\smallworld_data.txt','%f');
+transitivity_data_2004 = textread('data\sp2004\transitivity_data.txt','%f');
 
 x4 = [avg_clustering_data_2004'; avg_deg_data_2004'; betweenness_data_2004'; betweenness_normalized_data_2004'; cc_avg_nodes_data_2004'; cc_avg_shortest_path_data_2004'; cc_max_size_data_2004'; cc_num_data_2004'; deg_centrality_data_2004'; density_data_2004'; diameter_data_2004'; edge_betweenness_data_2004'; eig_val_max_data_2004'; lap_eig_val_max_data_2004'; motifs3_data_2004'; smallworld_data_2004'; transitivity_data_2004'];
 
 % sp2006
-avg_clustering_data_2006 = textread('data\sp2006\avg_clustering_data_2006.txt','%f');
-avg_deg_data_2006 = textread('data\sp2006\avg_deg_data_2006.txt','%f');
-betweenness_data_2006 = textread('data\sp2006\betweenness_data_2006.txt','%f');
-betweenness_normalized_data_2006 = textread('data\sp2006\betweenness_normalized_data_2006.txt','%f');
-cc_avg_nodes_data_2006 = textread('data\sp2006\cc_avg_nodes_data_2006.txt','%f');
-cc_avg_shortest_path_data_2006 = textread('data\sp2006\cc_avg_shortest_path_data_2006.txt','%f');
-cc_max_size_data_2006 = textread('data\sp2006\cc_max_size_data_2006.txt','%f');
-cc_num_data_2006 = textread('data\sp2006\cc_num_data_2006.txt','%f');
-deg_centrality_data_2006 = textread('data\sp2006\deg_centrality_data_2006.txt','%f');
-density_data_2006 = textread('data\sp2006\density_data_2006.txt','%f');
-diameter_data_2006 = textread('data\sp2006\diameter_data_2006.txt','%f');
-edge_betweenness_data_2006 = textread('data\sp2006\edge_betweenness_data_2006.txt','%f');
-eig_val_max_data_2006 = textread('data\sp2006\eig_val_max_data_2006.txt','%f');
-% eig_val_min_data_2006 = textead('data\sp2006\eig_val_min_data_2006.txt','%f');
-lap_eig_val_max_data_2006 = textread('data\sp2006\lap_eig_val_max_data_2006.txt','%f');
-% lap_eig_val_min_data_2006 = textread('data\sp2006\lap_eig_val_min_data_2006.txt','%f');
-motifs3_data_2006 = textread('data\sp2006\motifs3_data_2006.txt','%f');
-smallworld_data_2006 = textread('data\sp2006\smallworld_data_2006.txt','%f');
-transitivity_data_2006 = textread('data\sp2006\transitivity_data_2006.txt','%f');
+avg_clustering_data_2006 = textread('data\sp2006\avg_clustering_data.txt','%f');
+avg_deg_data_2006 = textread('data\sp2006\avg_deg_data.txt','%f');
+betweenness_data_2006 = textread('data\sp2006\betweenness_data.txt','%f');
+betweenness_normalized_data_2006 = textread('data\sp2006\betweenness_normalized_data.txt','%f');
+cc_avg_nodes_data_2006 = textread('data\sp2006\cc_avg_nodes_data.txt','%f');
+cc_avg_shortest_path_data_2006 = textread('data\sp2006\cc_avg_shortest_path_data.txt','%f');
+cc_max_size_data_2006 = textread('data\sp2006\cc_max_size_data.txt','%f');
+cc_num_data_2006 = textread('data\sp2006\cc_num_data.txt','%f');
+deg_centrality_data_2006 = textread('data\sp2006\deg_centrality_data.txt','%f');
+density_data_2006 = textread('data\sp2006\density_data.txt','%f');
+diameter_data_2006 = textread('data\sp2006\diameter_data.txt','%f');
+edge_betweenness_data_2006 = textread('data\sp2006\edge_betweenness_data.txt','%f');
+eig_val_max_data_2006 = textread('data\sp2006\eig_val_max_data.txt','%f');
+% eig_val_min_data_2006 = textead('data\sp2006\eig_val_min_data.txt','%f');
+lap_eig_val_max_data_2006 = textread('data\sp2006\lap_eig_val_max_data.txt','%f');
+% lap_eig_val_min_data_2006 = textread('data\sp2006\lap_eig_val_min_data.txt','%f');
+motifs3_data_2006 = textread('data\sp2006\motifs3_data.txt','%f');
+smallworld_data_2006 = textread('data\sp2006\smallworld_data.txt','%f');
+transitivity_data_2006 = textread('data\sp2006\transitivity_data.txt','%f');
 
 x6 = [avg_clustering_data_2006'; avg_deg_data_2006'; betweenness_data_2006'; betweenness_normalized_data_2006'; cc_avg_nodes_data_2006'; cc_avg_shortest_path_data_2006'; cc_max_size_data_2006'; cc_num_data_2006'; deg_centrality_data_2006'; density_data_2006'; diameter_data_2006'; edge_betweenness_data_2006'; eig_val_max_data_2006'; lap_eig_val_max_data_2006'; motifs3_data_2006'; smallworld_data_2006'; transitivity_data_2006'];
 

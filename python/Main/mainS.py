@@ -371,21 +371,21 @@ def mainS():
 
 def mainallgraphs():
 
-	graph_name= glob.glob("C:/Users/Yaala/Desktop/Sadna/NetworksProject/python/data/graphs/sample/*.dat")
+	graph_name = glob.glob("../data/graphs/sample/*.dat")
 	dictList=[]
-	#list of dictionaries(samples of graphs)
+	#list of dictionaries (samples of graphs)
 	for graphfile in graph_name:
 		dictList.extend(CreatingProbabilityGraph.snapshots(graphfile))
 
-	featureList=[motifsN.motif_n, eigenValues.maxEigenValues]
+	featureList = [motifsN.motif_n, eigenValues.maxEigenValues]
 
 	print (dictList[1])
-	#1 wes chosen randomly
+	# 1 we chosen randomly
 	Ts = sorted((dictList[1]).keys())
 
 	for graph in dictList:
 		strbeggin='../data/'
-		str= (strbeggin+graph_name[1][74:79])
+		str = (strbeggin + graph_name[1][74:79])
 		try:
 			os.makedirs(str)
 		except OSError:
