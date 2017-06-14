@@ -15,7 +15,7 @@ in allgraph runs at all the graphs and canculates the given feature
 
 
 def plotF():
-    graph_name = '..\data\graphs\signaling_pathways_2004.txt'
+    graph_name = '../data/graphs/sample/19800.dat'
 
     """
     the function "CreatingProbabilityGraph"  return a dictionary of the samples of the graph
@@ -23,7 +23,6 @@ def plotF():
     values: a sample of the the graph, for that given T
     """
     dictSnapshots = CreatingProbabilityGraph.snapshots(graph_name)
-
     fig = plt.figure()
     ax1 = fig.add_subplot(1, 1, 1)
 
@@ -91,6 +90,5 @@ def pergraph(graph_name):
 
 
 
-#plotF()
-allgraphs()
+plotF()
 
