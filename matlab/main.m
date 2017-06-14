@@ -14,10 +14,10 @@ end
 figure('Name','Consts')
 plotConsts(x);
 
-% index = [ 8 10; 8 11; 8 12; 8 13; 8 15];
-% figure('Name','pca 2d')
-% for n = 1:numel(a)
-%     s = size(x);
-%     plot2DPCA(reshape(x(n,:,:), s(2:3)), index)
-%     hold on
-% end
+index = [ 8 10; 8 11; 8 12; 8 13; 8 15];
+figure('Name','pca 2d')
+for n = 1:numel(a)
+    s = size(x);
+    plot2DPCA(reshape(x(n,:,:), s(2:3)), index)
+    hold on
+end
