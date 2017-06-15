@@ -11,7 +11,7 @@ def snapshots(file_name):
     (creating the graph itself happends in the function singleSnapshot)
     """
     graph = initGraphS.init_Prob_graph(False, file_name, True, False)
-    Ts = np.arange(0, 3, 1) ################0.01
+    Ts = np.arange(0, 3, 0.01) ################0.01
     dict = {}
     for T in Ts:
         g = singleSnapshot(graph, T)
