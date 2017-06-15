@@ -381,7 +381,12 @@ def mainallgraphs():
         print 2
         dictofdictgraphs[graphfile] = (CreatingProbabilityGraph.snapshots(graphfile))
 
-    featureList = [AvaregeDegree.degree_centrality]
+    featureList = [motifsN.motif_n, eigenValues.maxEigenValues, eigenValues.minEigenValues,
+			eigenValues.laplacian_max_eigenValues, eigenValues.laplacian_min_eigenvalues, AvaregeDegree.average_degree,
+			connectedComponents.numOfConnectedComponents, connectedComponents.max_size_cc, connectedComponents.avg_nodes_in_cc,
+			connectedComponents.avg_shortest_path_in_cc, connectedComponents.diameter, connectedComponents.avg_clustering,
+			connectedComponents.transitivity, density.density, AvaregeDegree.degree_centrality, betweenness.betweenness,
+			betweenness.betweenness_normalized, betweenness.edge_betweenness, smallworld.smallworld]
 
     for graph in dictofdictgraphs.keys():
         print 1

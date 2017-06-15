@@ -18,20 +18,7 @@ from Main import CreatingProbabilityGraph
 
 def Test():
 	graph_name = glob.glob("../data/graphs/sample/*.dat")
-	dictofdictgraphs={}
-	#list of dictionaries (samples of graphs)
-	for graph in graph_name:
-		dictofdictgraphs[graph] = 1
-
-	featureList = [motifsN.motif_n, eigenValues.maxEigenValues]
-
-	for graph in dictofdictgraphs.keys():
-		strbeggin='../data/'
-		strendfilename='_data'
-		str = strbeggin + graph[22: ( len(graph)-4 ) ]+strendfilename
-		print str
-
-
+	print graph_name
 
 
 Test()
