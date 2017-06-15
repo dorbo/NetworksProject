@@ -5,7 +5,7 @@ close all
 a = dir('data/*data');
 for n = 1:numel(a)
     % b - the features data
-    b = dir( [ 'data/' a(n).name '/_data.txt'] );
+    b = dir( [ 'data/' a(n).name '/*data.txt'] );
     for m = 1:numel(b)
        x(n,m,:) = textread( [ 'data/' a(n).name '/' b(m).name ], '%f' );
     end
