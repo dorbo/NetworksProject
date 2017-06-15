@@ -5,11 +5,12 @@ function [ ] = plotFeatures( x )
 % no output
 
 s = min(size(x));
-figure('Name','Features')
 for i = 1:min(size(x))
     for j = 1:min(size(x))
+        Good = find((x(i,:) > 0) & (x(j,:) > 0));
         subplot(s,s,(i-1)*s+j)
-        loglog(x(i,:), x(j,:), '*')
+        hold on
+        loglog(x(i,Good), x(j,Good), '*')
     end
 end
 

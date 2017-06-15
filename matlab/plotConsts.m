@@ -8,8 +8,9 @@ function [ ] = plotConsts( x )
 for i = 1:min(size(x))
     for j = 1:min(size(x))
         % Good - index where log wouldn't be -inf
-        Good = find(x(i,:) > 0 & x(j,:) > 0);
-        beta(i,j,:) = regress(log10(x(j,Good))',[log10(x(i,Good)); ones(numel(Good),1)']');
+        Good = find((x(i,:) > 0) & (x(j,:) > 0));
+        Good = reshape(Good,[1 numel(Good)]);
+        beta(i,j,:) = regress(log10(x(j,Good))',[log10(x(i,Good)); ones(1,numel(Good))]');
     end
 end
 
@@ -20,21 +21,15 @@ for i = 1:min(size(x))
     end
 end
 
-%ignoring inf and nan results
-Good = ones(size(z(1,1,:)));
-for i = 1:min(size(x))
-    for j = 1:min(size(x))
-        Good = Good & (~isinf(z(i,j,:))) & (~isnan(z(i,j,:)));
-    end
-end
-Good = reshape(Good,[1 numel(Good)]);
-
 % plot consts of regression
+s = min(size(x));
 for i = 1:min(size(x))
     for j = 1:min(size(x))
         subplot(s,s,(i-1)*s+j)
-        Good = (x(i,:) > 0 & x(j,:) > 0);
-        plot(reshape(z(i,j,find(Good)), [1 numel(find(Good))]), 0, '*')
+        % ignoring inf and nan results
+        Good = (~isinf(z(i,j,:))) & (~isnan(z(i,j,:)));
+        plot(reshape(z(i,j,find(Good)), [1 numel(find(Good))]), zeros(1, numel(find(Good))), '*')
+        hold on
     end
 end
 

@@ -6,7 +6,7 @@ function [] = plot2DPCA( x, index )
 %       function of feature i (in loglog) in subplot (j - column, i - row)
 % no output
 
-% Good - index where log wouldn't be -inf
+% Good - index where log wouldn't be complex
 Good = ones(size(x(index(1,1),:)));
 for k = 1:max(size(index))
     i = index(k,1);
@@ -18,7 +18,7 @@ Good = reshape(Good,[1 numel(Good)]);
 % linear regression of feature j as a function of feature i (in loglog)
 for i = 1:min(size(x))
     for j = 1:min(size(x))
-        beta(i,j,:) = regress(log10(x(j, find(Good)))',[log10(x(i, find(Good))); ones(numel(find(Good)),1)']');
+        beta(i,j,:) = regress(log10(x(j, find(Good)))',[log10(x(i, find(Good))); ones(1,numel(find(Good)))]');
         
         % z(i,j,:) - the constant in the linear regression
         z(i,j,:) = log10(x(j,find(Good)) - beta(i,j,1) * log10(x(i,find(Good))));
@@ -48,5 +48,6 @@ coeff = pca(p');
 % plot in 2d of pca on p
 a = p' * coeff(:,1:2);
 plot(a(:,1), a(:,2), '*')
+hold on
 
 end
