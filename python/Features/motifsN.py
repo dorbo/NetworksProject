@@ -87,7 +87,8 @@ def motif_n(graph, n = 3):
 
     motifs_size_n = np.trace(a_n)
     motifs_size_n_non_dir = np.trace(b_n)
-    if(motifs_size_n_non_dir != 0):
+
+    if motifs_size_n_non_dir != 0:
         return float(motifs_size_n)/float(motifs_size_n_non_dir)
     else:
         return -0.1
