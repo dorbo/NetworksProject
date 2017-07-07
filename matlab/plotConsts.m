@@ -4,9 +4,13 @@ function [ ] = plotConsts( x )
 %       function of feature i (in loglog) in subplot (j - column, i - row)
 % no output
 
+sizex = size(x);
+s = min(size(x));
+
 % linear regression of feature j as a function of feature i (in loglog)
-for i = 1:min(size(x))
-    for j = 1:min(size(x))
+beta = zeros(s,s,2);
+for i = 1:s
+    for j = 1:s
         % Good - index where log wouldn't be -inf
         Good = find((x(i,:) > 0) & (x(j,:) > 0));
         Good = reshape(Good,[1 numel(Good)]);
@@ -14,17 +18,17 @@ for i = 1:min(size(x))
     end
 end
 
+z = zeros(s,s,sizex(2));
 % z(i,j,:) - the constant in the linear regression
-for i = 1:min(size(x))
-    for j = 1:min(size(x))
+for i = 1:s
+    for j = 1:s
         z(i,j,:) = log10(x(j,:)) - beta(i,j,1) * log10(x(i,:));
     end
 end
 
 % plot consts of regression
-s = min(size(x));
-for i = 1:min(size(x))
-    for j = 1:min(size(x))
+for i = 1:s
+    for j = 1:s
         subplot(s,s,(i-1)*s+j)
         % ignoring inf and nan results
         Good = (~isinf(z(i,j,:))) & (~isnan(z(i,j,:)));
