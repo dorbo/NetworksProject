@@ -369,16 +369,7 @@ def main_all_graphs():
 	strbeggin = '../data/'
 	strendfilename = '_data'
 
-	graph_names = glob.glob("../data/graphs/sample/*.dat")
-	dictofdictgraphs = {}
-
-	# list of dictionaries (samples of graphs)
-	for i in range(0, len(graph_names)):
-		graph_names[i] = graph_names[i].replace('\\', '/')
-		print graph_names[i], 'cpg begin'
-		dictofdictgraphs[graph_names[i]] = (CreatingProbabilityGraph.snapshots(graph_names[i]))
-		print graph_names[i], 'cpg done'
-
+	# features to calculate
 	featuresList = [motifsN.motif_n, eigenValues.maxEigenValues, eigenValues.minEigenValues,
 					eigenValues.laplacian_max_eigenValues, eigenValues.laplacian_min_eigenvalues,
 					AvaregeDegree.average_degree, connectedComponents.numOfConnectedComponents,
@@ -388,35 +379,38 @@ def main_all_graphs():
 					AvaregeDegree.degree_centrality, betweenness.betweenness, betweenness.betweenness_normalized,
 					betweenness.edge_betweenness, smallworld.smallworld]
 
-	for graph in dictofdictgraphs.keys():
+	# reading all graph names from the data/graphs folder
+	graph_names = glob.glob("../data/graphs/sample/*.dat")
+
+	# correcting the dir of the graphs - \ /
+	for i in range(0, len(graph_names)):
+		graph_names[i] = graph_names[i].replace('\\', '/')
+
+	for graph in graph_names:
+		# creating probability graph & snapshots
+		graph_snapshots = CreatingProbabilityGraph.snapshots(graph)
 		str = strbeggin + graph[22:(len(graph)-4)] + strendfilename
-		print graph_names[i], 'folder begin'
+
+		# creating folder if not exist
 		try:
 			os.makedirs(str)
-			print 1
 		except OSError:
-			print 2
 			pass
-		print graph_names[i], 'folder done'
 
-		print graph_names[i], 'features begin'
-		Ts = sorted((dictofdictgraphs[graph]).keys())
+		Ts = sorted(graph_snapshots.keys())
 		for feature in featuresList:
 			str = strbeggin + graph[22:(len(graph)-4)] + strendfilename
 
 			res = []
 			for T in Ts:
 				print T
-				res.append(feature(dictofdictgraphs[graph][T]))
+				res.append(feature(graph_snapshots[T]))
 
-			featureStr = feature.__name__
-			strend = '/' + featureStr + '_data.txt'
-			str = str + strend
+			str = str + '/' + feature.__name__ + '_data.txt'
 
 			f = open(str, 'w')
 			f.writelines(['%f ' % num for num in res])
 			f.close()
-		print graph_names[i], 'features done'
 
 
 main_all_graphs()
