@@ -1,7 +1,7 @@
 function [] = plot2DPCA( x, index )
 % input: matrix x - each column is different feature data,
 %        index - pairs of i and j indexes tells which consts will consider
-%        in pca
+%        in pca. Each row is snapshot data.
 % plot: the constants in the linear regression of feature j as a
 %       function of feature i (in loglog) in subplot (j - column, i - row)
 % no output

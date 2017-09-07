@@ -42,10 +42,10 @@ end
 
 %%
  
-index = [1 7; 2 7; 4 7; 5 7; 8 7; 5 8; 1 10; 3 11; 10 7; 5 8];
+index = [1 7; 2 7; 4 7; 5 7; 8 7; 5 8; 1 10; 3 11; 10 7];
 figure('Name','pca 2d')
 for n = 1:numel(a)
-    plot2DPCA(reshape(x(n,find(checkAll),:), [numel(find(checkAll)), s(3)]), index)
+    plot2DPCA(reshape(x(n,find(checkAll),:), [numel(find(checkAll)), s(3)]), index);
 end
  
 % for k = 3:max(size(index))
