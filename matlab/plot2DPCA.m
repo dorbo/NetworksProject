@@ -1,4 +1,4 @@
-function [] = plot2DPCA( x, index )
+function [p, a] = plot2DPCA( x, index )
 % input: matrix x - each column is different feature data,
 %        index - pairs of i and j indexes tells which consts will consider
 %        in pca. Each row is snapshot data.

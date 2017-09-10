@@ -21,7 +21,7 @@ checkAll = ones(1,numel(b));
 for n = 1:numel(a)
    checkAll = checkAll & check(n,:);
 end
-
+%%
 figure('Name','Features')
 for n = 1:2 % numel(a)
     plotFeatures(reshape(x(n,find(checkAll),:), [numel(find(checkAll)), s(3)]));
