@@ -26,8 +26,8 @@ def degree_centrality(graph):
 	for v in degdict:
 		vdeg=graph.degree(v,'weight')
 		sum+=vdeg
-		if maxv<vdeg:
+		if maxv < vdeg:
 		    maxv=vdeg
 	#from wikipidia:
-	degreecentrality=nx.number_of_nodes(graph)*(maxv-sum)
+	degreecentrality = nx.number_of_nodes(graph)*(maxv-sum)
 	return degreecentrality
