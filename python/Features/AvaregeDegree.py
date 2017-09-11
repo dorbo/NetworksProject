@@ -28,6 +28,12 @@ def degree_centrality(graph):
 		sum+=vdeg
 		if maxv < vdeg:
 		    maxv=vdeg
+	sum=sum-maxv
 	#from wikipidia:
+<<<<<<< HEAD
+	degreecentrality=nx.number_of_nodes(graph)*maxv-sum
+	return degreecentrality
+=======
 	degreecentrality = nx.number_of_nodes(graph)*(maxv-sum)
 	return degreecentrality
+>>>>>>> origin/master
