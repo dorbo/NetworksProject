@@ -17,7 +17,6 @@ def average_degree(graph):
 		return sum_of_deg/num_of_nodes
 
 
-
 def degree_centrality(graph):
 	maxv=0
 	sum=0
@@ -30,10 +29,5 @@ def degree_centrality(graph):
 		    maxv=vdeg
 	sum=sum-maxv
 	#from wikipidia:
-<<<<<<< HEAD
 	degreecentrality=nx.number_of_nodes(graph)*maxv-sum
 	return degreecentrality
-=======
-	degreecentrality = nx.number_of_nodes(graph)*(maxv-sum)
-	return degreecentrality
->>>>>>> origin/master

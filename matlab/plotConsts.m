@@ -30,8 +30,7 @@ end
 for i = 1:s
     for j = 1:s
         subplot(s,s,(i-1)*s+j)
-        % ignoring inf and nan results
-        Good = (~isinf(z(i,j,:))) & (~isnan(z(i,j,:)));
+        % Good = (~isinf(z(i,j,:))) & (~isnan(z(i,j,:))); % ignoring inf and nan results
         plot(reshape(z(i,j,find(Good)), [1 numel(find(Good))]), zeros(1, numel(find(Good))), '*')
         hold on
     end

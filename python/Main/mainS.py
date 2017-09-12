@@ -1,5 +1,6 @@
 import glob
-import CreatingProbabilityGraph
+# import CreatingProbabilityGraph
+import CreatingProbabilityGraph2
 import sys
 import os
 sys.path.append('../')
@@ -515,7 +516,7 @@ def main_all_graphs():
 					betweenness.edge_betweenness, smallworld.smallworld]
 
 	# reading all graph names from the data/graphs folder
-	graph_names = glob.glob("../data/graphs/sample/*.dat")
+	graph_names = glob.glob("../data/graphs/DepData/*.txt")
 
 	# correcting the dir of the graphs - \ /
 	for i in range(0, len(graph_names)):
@@ -523,9 +524,9 @@ def main_all_graphs():
 
 	for graph in graph_names:
 		# creating probability graph & snapshots
-		graph_snapshots = CreatingProbabilityGraph.snapshots(graph)
+		graph_snapshots = CreatingProbabilityGraph2.snapshots(graph)
 		str = strbeggin + graph[22:(len(graph)-4)] + strendfilename
-
+		print str
 		# creating folder if not exist
 		try:
 			os.makedirs(str)

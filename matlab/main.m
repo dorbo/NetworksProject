@@ -10,7 +10,7 @@ for n = 1:numel(a)
        x(n,m,:) = textread( [ 'data/' a(n).name '/' b(m).name ], '%f' );
     end
 end
-
+%%
 s = size(x);
 check = zeros(numel(a), numel(b));
 for n = 1: numel(a)

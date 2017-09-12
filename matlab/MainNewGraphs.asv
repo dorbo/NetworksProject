@@ -1,0 +1,98 @@
+clear
+% close all
+
+graphs = dir('data/*data');
+snapsSize = zeros(1,numel(graphs));
+for n = 1:numel(graphs)
+    b = dir( [ 'data/' graphs(n).name '/*data.txt'] );
+    check = textread( [ 'data/' graphs(n).name '/' b(1).name ], '%f' );
+    snapsSize(n) = numel(check);
+end
+
+maxSize = max(snapsSize);
+x = zeros(numel(graphs), numel(b), maxSize);
+
+for n = 1:numel(graphs)
+    % b - the features data
+    b = dir( [ 'data/' graphs(n).name '/*data.txt'] );
+    for m = 1:numel(b)
+       x(n,m,1:snapsSize(n)) = textread( [ 'data/' graphs(n).name '/' b(m).name ], '%f' );
+    end
+end
+
+% print names of features
+for m = 1:numel(b)
+    disp(m)
+    disp(b(m).name)
+end
+
+s = size(x);
+
+%%
+figure('Name','Features')
+for n = 1:numel(graphs)
+    plotFeatures(reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]));
+end
+
+%%
+figure('Name','Consts')
+for n = 1:numel(graphs)
+    plotConsts(reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]));
+end
+
+%%
+index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7, 6];
+
+figure('Name','pca 2d')
+for n = 1:numel(graphs)
+    plot2DPCA(reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]), index);
+end
+
+%%
+
+index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7, 6];
+sindex = max(size(index));
+p = zeros(sindex,1);
+a = zeros(1,2);
+si = 0;
+for n = 1:numel(graphs)
+    y = reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]);
+
+    % Good - index where log wouldn't be complex
+    Good = ones(size(y(index(1,1),:)));
+    for k = 1:sindex
+        i = index(k,1);
+        j = index(k,2);
+
+        Good = Good & (y(i,:) > 0 & y(j,:) > 0);
+    end
+    Good = reshape(Good,[1 numel(Good)]);
+
+    % p - 2d matrix of consts from relevant z info (acording to index)
+    
+    for k = 1:sindex
+        i = index(k,1);
+        j = index(k,2);
+        beta(i,j,:) = regress(log10(y(j, find(Good)))',[log10(y(i, find(Good))); ones(1,numel(find(Good)))]');
+        p(k,(si+1):(si+max(size(find(Good))))) = log10(y(j,find(Good)) - beta(i,j,1) * log10(y(i,find(Good))));
+    end
+    
+    % pca on p
+    coeff = pca(p(1:sindex,(si+1):(si+max(size(find(Good)))))');
+    a((si+1):(si+max(size(find(Good)))),1:3) = p(1:sindex,(si+1):(si+max(size(find(Good)))))' * coeff(:,1:3);
+    
+    plot(a((si+1):(si+max(size(find(Good)))),1), a((si+1):(si+max(size(find(Good)))),2), '*')
+    hold on
+    
+    si = si + max(size(find(Good)));
+    
+end
+
+GMModel = fitgmdist(p',4 , 'RegularizationValue',0.1);
+
+
+% for k = 1:max(size(a))
+%     text(a(k,1),a(k,2),num2str(idx(k)));
+% end
+% idx = cluster(gm, a);
+% idx = kmeans(p',20);
