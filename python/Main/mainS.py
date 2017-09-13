@@ -1,6 +1,6 @@
 import glob
-# import CreatingProbabilityGraph
-import CreatingProbabilityGraph2
+import CreatingProbabilityGraph
+# import CreatingProbabilityGraph2
 import sys
 import os
 sys.path.append('../')
@@ -524,7 +524,7 @@ def main_all_graphs():
 
 	for graph in graph_names:
 		# creating probability graph & snapshots
-		graph_snapshots = CreatingProbabilityGraph2.snapshots(graph)
+		graph_snapshots = CreatingProbabilityGraph.snapshots(graph)
 		str = strbeggin + graph[22:(len(graph)-4)] + strendfilename
 		print str
 		# creating folder if not exist

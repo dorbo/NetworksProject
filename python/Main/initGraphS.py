@@ -110,10 +110,9 @@ def init_Prob_graph(draw, file_name, directed, Connected = False):
         G = nx.Graph()
     with open(file_name, 'r') as f:
         for line in f:
-            # (v1, v2, v3, v4, v5, v6, v7, weight) = line.split()
-            # G.add_edge(v1, v2, {'weight': float(weight), 'p_i': random.uniform(0, 1)})
             a = line.split()
-            G.add_edge(a[0], a[1], {'weight': float(a[8]), 'p_i': random.uniform(0, 1)})
+            G.add_edge(a[0], a[1], {'p_i': random.uniform(0, 1)})  # 'weight': float(a[8]),
+    """
     if draw:
         draw_graph(G, directed)
 
@@ -122,4 +121,5 @@ def init_Prob_graph(draw, file_name, directed, Connected = False):
             G = max(nx.weakly_connected_component_subgraphs(G), key=len)
         else:
             G = max(nx.connected_component_subgraphs(G), key=len)
+    """
     return G
