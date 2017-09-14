@@ -10,7 +10,7 @@ for i = 1:min(size(x))
         Good = find((x(i,:) > 0) & (x(j,:) > 0));
         subplot(s,s,(i-1)*s+j)
         hold on
-        loglog(x(i,Good), x(j,Good), '*')
+        loglog(log10(x(i,Good)), log10(x(j,Good)), '*')
     end
 end
 

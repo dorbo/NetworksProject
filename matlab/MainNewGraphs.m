@@ -41,7 +41,10 @@ for n = 1:numel(graphs)
 end
 
 %%
-index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7, 6];
+% index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7,
+% 6]; - index for snapshots by sec given
+
+index = [9 6; 9 7; 11 5; 11 6; 12 8; 13 5; 13 6; 14 5; 14 6; 15 5; 15 6; 16 5; 16 6; 17 5; 17 6];
 
 figure('Name','pca 2d')
 for n = 1:numel(graphs)
@@ -50,8 +53,8 @@ end
 
 %%
 
-index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7, 6];
 sindex = max(size(index));
+beta = zeros(1,2);
 p = zeros(sindex,1);
 a = zeros(1,2);
 si = 0;
@@ -73,15 +76,15 @@ for n = 1:numel(graphs)
     for k = 1:sindex
         i = index(k,1);
         j = index(k,2);
-        beta(i,j,:) = regress(log10(y(j, find(Good)))',[log10(y(i, find(Good))); ones(1,numel(find(Good)))]');
-        p(k,(si+1):(si+max(size(find(Good))))) = log10(y(j,find(Good)) - beta(i,j,1) * log10(y(i,find(Good))));
+        beta = regress(log10(y(j, find(Good)))',[log10(y(i, find(Good))); ones(1,numel(find(Good)))]');
+        p(k,(si+1):(si+max(size(find(Good))))) = log10(y(j,find(Good))) - beta(1) * log10(y(i,find(Good)));
     end
     
     % pca on p
     coeff = pca(p(1:sindex,(si+1):(si+max(size(find(Good)))))');
     a((si+1):(si+max(size(find(Good)))),1:3) = p(1:sindex,(si+1):(si+max(size(find(Good)))))' * coeff(:,1:3);
     
-    plot(a((si+1):(si+max(size(find(Good)))),1), a((si+1):(si+max(size(find(Good)))),2), '*')
+    plot(a((si+1):(si+max(size(find(Good)))),2), a((si+1):(si+max(size(find(Good)))),3), '*')
     hold on
     
     si = si + max(size(find(Good)));
@@ -94,5 +97,5 @@ end
 idx = kmeans(p',4);
 
 for k = 1:max(size(a))
-    text(a(k,1),a(k,2),num2str(idx(k)));
+    text(a(k,2),a(k,3),num2str(idx(k)));
 end
