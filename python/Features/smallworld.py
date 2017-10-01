@@ -14,10 +14,12 @@ def smallworld(graph):
     smallworld=distance/paths
 
     #in addition we added this section to tell us weither the graph is connected
+    """
     if( nx.number_weakly_connected_components(graph)>1 ):
         print 'not connected'
     elif(nx.number_strongly_connected_components(graph)==1):
         'strongly_connected'
     else:
         print 'weakly_connected but not strongly_connected'
+    """
     return smallworld

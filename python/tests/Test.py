@@ -14,26 +14,40 @@ from Features import Flow
 from Features import betweenness
 from Features import smallworld
 from Main import CreatingProbabilityGraph
-
+import math
 #sys.path.append('C:\Users\Yaala\Desktop\Sadna\NetworksProject\python\data\graphs\allgraphs')
 
 
 def Test():
+	bins = [1000, 10000, 1000000]
 	file_name = 'email-Eu-core-temporal-Dept1.txt'
+
+	sizes = {}
+
+	for n in range(math.floor(45506334 / bin)):
+		sizes[bin][n] = 0
 	Ts = []
 	with open(file_name) as f:
-		for line in f:
-			(v1, v2, time) = line.split()
-			Ts.append(float(time))
+		for bin in bins:
+			sizes[bin] = {}
+			for line in f:
+				(v1, v2, time) = line.split()
+				for n in range(math.floor(45506334/bin)):
+						if n*bin <= float(time) and float(time) < (n+1) * bin:
+							sizes[bin][n] += 1
+							# Ts.append(float(time))
+	print sizes
 
-	dict = {}
-	for time in Ts:
-		size = 0
-		for time2 in Ts:
-			if time == time2:
-				size += 1
-		dict[time] = size
+	for bin in bins:
+		print sizes[bin]
 
-	print dict.values()
 
-Test()
+
+# Test()
+
+for x in range(10):
+	print 'x = ', x
+	for y in range(10):
+		print 'y = ', y
+		if y == 2:
+			break

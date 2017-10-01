@@ -1,5 +1,6 @@
 import glob
 import CreatingProbabilityGraph
+import SnapshotsByBinsSize
 # import CreatingProbabilityGraph2
 import sys
 import os
@@ -549,4 +550,53 @@ def main_all_graphs():
 			f.close()
 
 
-main_all_graphs()
+def main_DepData_graphs():
+	bins = range(1000, 200999, 1000)
+	for bins_size in bins:
+		strbeggin = '../data/bins_size_' + str(bins_size) + '_data/'
+		strendfilename = '_data'
+
+		# features to calculate
+		featuresList = [motifsN.motif_n, eigenValues.maxEigenValues, eigenValues.minEigenValues,
+						eigenValues.laplacian_max_eigenValues, eigenValues.laplacian_min_eigenvalues,
+						AvaregeDegree.average_degree, connectedComponents.numOfConnectedComponents,
+						connectedComponents.max_size_cc, connectedComponents.avg_nodes_in_cc,
+						connectedComponents.avg_shortest_path_in_cc, connectedComponents.diameter,
+						connectedComponents.avg_clustering, connectedComponents.transitivity, density.density,
+						AvaregeDegree.degree_centrality, betweenness.betweenness, betweenness.betweenness_normalized,
+						betweenness.edge_betweenness, smallworld.smallworld]
+
+		# reading all graph names from the data/graphs folder
+		graph_names = glob.glob("../data/graphs/DepData/*.txt")
+
+		# correcting the dir of the graphs - \ /
+		for i in range(0, len(graph_names)):
+			graph_names[i] = graph_names[i].replace('\\', '/')
+
+		for graph in graph_names:
+			# creating probability graph & snapshots
+			graph_snapshots = SnapshotsByBinsSize.snapshots(graph, bins_size)
+			fullstr = strbeggin + graph[22:(len(graph)-4)] + strendfilename
+
+			# creating folder if not exist
+			try:
+				os.makedirs(fullstr)
+			except OSError:
+				pass
+
+			Ts = sorted(graph_snapshots.keys())
+			for feature in featuresList:
+				fullstr = strbeggin + graph[22:(len(graph)-4)] + strendfilename
+
+				res = []
+				for T in Ts:
+					res.append(feature(graph_snapshots[T]))
+
+				fullstr = fullstr + '/' + feature.__name__ + '_data.txt'
+
+				f = open(fullstr, 'w')
+				f.writelines(['%f ' % num for num in res])
+				f.close()
+
+
+main_DepData_graphs()
