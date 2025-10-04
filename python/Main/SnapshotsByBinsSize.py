@@ -17,7 +17,7 @@ def snapshots(file_name, bins_size):
 	dict = {}
 
 	j = 0
-	check = range(1, int(math.ceil(float(max_time) / bins_size)) + 1)
+
 	for i in range(1, int(math.ceil(float(max_time)/bins_size))+1):
 		# g = singleSnapshot((i-1)*bins_size, i*bins_size, file_name)
 

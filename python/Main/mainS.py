@@ -15,6 +15,7 @@ from Features import laplacian
 from Features import Flow
 from Features import betweenness
 from Features import smallworld
+from Features import Degrees
 # from Features import flow_Sum_Average
 # import matplotlib.pyplot as plt
 
@@ -56,7 +57,7 @@ def mainS():
 	print 1
 	res1 = []
 	res2 = []
-	res3=[]
+	res3 = []
 	for T in Ts:
 		res1.append(eigenValues.maxEigenValues(dictSnapshots1[T]))
 		res2.append(eigenValues.maxEigenValues(dictSnapshots2[T]))
@@ -485,7 +486,7 @@ def mainS():
 	print 22
 	res1 = []
 	res2 = []
-	res3=[]
+	res3 = []
 	for T in Ts:
 		res1.append(smallworld.smallworld(dictSnapshots1[T]))
 		res2.append(smallworld.smallworld(dictSnapshots2[T]))
@@ -506,18 +507,22 @@ def main_all_graphs():
 	strbeggin = '../data/'
 	strendfilename = '_data'
 
+
 	# features to calculate
-	featuresList = [motifsN.motif_n, eigenValues.maxEigenValues, eigenValues.minEigenValues,
-					eigenValues.laplacian_max_eigenValues, eigenValues.laplacian_min_eigenvalues,
+	featuresList = [motifsN.motif_n, eigenValues.maxEigenValues,
+					eigenValues.laplacian_max_eigenValues,
 					AvaregeDegree.average_degree, connectedComponents.numOfConnectedComponents,
 					connectedComponents.max_size_cc, connectedComponents.avg_nodes_in_cc,
 					connectedComponents.avg_shortest_path_in_cc, connectedComponents.diameter,
 					connectedComponents.avg_clustering, connectedComponents.transitivity, density.density,
 					AvaregeDegree.degree_centrality, betweenness.betweenness, betweenness.betweenness_normalized,
-					betweenness.edge_betweenness, smallworld.smallworld]
+					betweenness.edge_betweenness, smallworld.smallworld, Degrees.max_out_deg,
+					Degrees.avg_out_deg, Degrees.std_out_deg, Degrees.distance_from_max_out_deg]
+
+	# featuresList = [eigenValues.laplacian_min_eigenvalues, eigenValues.minEigenValues]
 
 	# reading all graph names from the data/graphs folder
-	graph_names = glob.glob("../data/graphs/DepData/*.txt")
+	graph_names = glob.glob("../data/graphs/*.txt")
 
 	# correcting the dir of the graphs - \ /
 	for i in range(0, len(graph_names)):
@@ -540,7 +545,6 @@ def main_all_graphs():
 
 			res = []
 			for T in Ts:
-				print T
 				res.append(feature(graph_snapshots[T]))
 
 			str = str + '/' + feature.__name__ + '_data.txt'
@@ -551,20 +555,23 @@ def main_all_graphs():
 
 
 def main_DepData_graphs():
-	bins = range(1000, 200999, 1000)
+	bins = range(1000, 1000999, 2000)
+	# features to calculate
+	featuresList = [motifsN.motif_n, eigenValues.maxEigenValues,
+					eigenValues.laplacian_max_eigenValues,
+					AvaregeDegree.average_degree, connectedComponents.numOfConnectedComponents,
+					connectedComponents.max_size_cc, connectedComponents.avg_nodes_in_cc,
+					connectedComponents.avg_shortest_path_in_cc, connectedComponents.diameter,
+					connectedComponents.avg_clustering, connectedComponents.transitivity, density.density,
+					AvaregeDegree.degree_centrality, betweenness.betweenness, betweenness.betweenness_normalized,
+					betweenness.edge_betweenness, smallworld.smallworld, Degrees.max_out_deg,
+					Degrees.avg_out_deg, Degrees.std_out_deg, Degrees.distance_from_max_out_deg]
+
+	# featuresList = [eigenValues.laplacian_min_eigenvalues, eigenValues.minEigenValues]
+
 	for bins_size in bins:
 		strbeggin = '../data/bins_size_' + str(bins_size) + '_data/'
 		strendfilename = '_data'
-
-		# features to calculate
-		featuresList = [motifsN.motif_n, eigenValues.maxEigenValues, eigenValues.minEigenValues,
-						eigenValues.laplacian_max_eigenValues, eigenValues.laplacian_min_eigenvalues,
-						AvaregeDegree.average_degree, connectedComponents.numOfConnectedComponents,
-						connectedComponents.max_size_cc, connectedComponents.avg_nodes_in_cc,
-						connectedComponents.avg_shortest_path_in_cc, connectedComponents.diameter,
-						connectedComponents.avg_clustering, connectedComponents.transitivity, density.density,
-						AvaregeDegree.degree_centrality, betweenness.betweenness, betweenness.betweenness_normalized,
-						betweenness.edge_betweenness, smallworld.smallworld]
 
 		# reading all graph names from the data/graphs folder
 		graph_names = glob.glob("../data/graphs/DepData/*.txt")
@@ -598,5 +605,4 @@ def main_DepData_graphs():
 				f.writelines(['%f ' % num for num in res])
 				f.close()
 
-
-main_DepData_graphs()
+main_all_graphs()

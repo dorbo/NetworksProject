@@ -1,11 +1,11 @@
 clear
 % close all
 
-graphs = dir('data/*data');
+graphs = dir('data/bins_size_989000_data/*data');
 snapsSize = zeros(1,numel(graphs));
 for n = 1:numel(graphs)
-    b = dir( [ 'data/' graphs(n).name '/*data.txt'] );
-    check = textread( [ 'data/' graphs(n).name '/' b(1).name ], '%f' );
+    b = dir( [ 'data/bins_size_989000_data/' graphs(n).name '/*data.txt'] );
+    check = textread( [ 'data/bins_size_989000_data/' graphs(n).name '/' b(1).name ], '%f' );
     snapsSize(n) = numel(check);
 end
 
@@ -14,9 +14,9 @@ x = zeros(numel(graphs), numel(b), maxSize);
 
 for n = 1:numel(graphs)
     % b - the features data
-    b = dir( [ 'data/' graphs(n).name '/*data.txt'] );
+    b = dir( [ 'data/bins_size_989000_data/' graphs(n).name '/*data.txt'] );
     for m = 1:numel(b)
-       x(n,m,1:snapsSize(n)) = textread( [ 'data/' graphs(n).name '/' b(m).name ], '%f' );
+       x(n,m,1:snapsSize(n)) = textread( [ 'data/bins_size_989000_data/' graphs(n).name '/' b(m).name ], '%f' );
     end
 end
 
@@ -44,8 +44,8 @@ end
 % index = [2, 1; 2, 3; 2, 6; 4, 6; 5, 6; 6, 1; 6, 3; 7, 1; 7, 3; 7, 4; 7,
 % 6]; - index for snapshots by sec given
 
-index = [9 6; 9 7; 11 5; 11 6; 12 8; 13 5; 13 6; 14 5; 14 6; 15 5; 15 6; 16 5; 16 6; 17 5; 17 6];
-
+% index = [9 6; 9 7; 11 5; 11 6; 12 8; 13 5; 13 6; 14 5; 14 6; 15 5; 15 6; 16 5; 16 6; 17 5; 17 6];
+index = ChooseIndex(x, snapsSize, 10);
 figure('Name','pca 2d')
 for n = 1:numel(graphs)
     plot2DPCA(reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]), index);
@@ -53,11 +53,16 @@ end
 
 %%
 
+% index = [9 6; 9 7; 11 5; 11 6; 12 8; 13 5; 13 6; 14 5; 14 6; 15 5; 15 6; 16 5; 16 6; 17 5; 17 6];
+index = ChooseIndex(x, snapsSize, 10);
 sindex = max(size(index));
 beta = zeros(1,2);
 p = zeros(sindex,1);
 a = zeros(1,2);
+check = zeros(1);
 si = 0;
+flags = zeros(numel(graphs),2);
+sizes = zeros(numel(graphs),1);
 for n = 1:numel(graphs)
     y = reshape(x(n,:,1:snapsSize(n)), [s(2) snapsSize(n)]);
 
@@ -87,6 +92,9 @@ for n = 1:numel(graphs)
     plot(a((si+1):(si+max(size(find(Good)))),2), a((si+1):(si+max(size(find(Good)))),3), '*')
     hold on
     
+    check((si+1):(si+max(size(find(Good)))),1) = n * ones(max(size(find(Good))), 1);
+    flags(n,:) = [si+1, si+max(size(find(Good)))];
+    sizes(n) = max(size(find(Good)));
     si = si + max(size(find(Good)));
     
 end
@@ -94,7 +102,7 @@ end
 % GMModel = fitgmdist(p',4 , 'RegularizationValue',0.1);
 
 % idx = cluster(gm, a);
-idx = kmeans(p',4);
+idx = kmeans(p',numel(graphs));
 
 for k = 1:max(size(a))
     text(a(k,2),a(k,3),num2str(idx(k)));
